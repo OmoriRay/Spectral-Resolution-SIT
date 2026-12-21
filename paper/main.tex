@@ -1,0 +1,1117 @@
+﻿\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,enumitem}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Spectral Resolution and a Variational Principle for Synthetic Arithmetic Intersection Energy},
+  pdfauthor={OpenAI, Gemini, and omoriray}}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Primes}{\mathcal P}
+\newcommand{\Zeros}{\mathcal Z}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Kt}{\widetilde{\mathcal K}}
+\newcommand{\Rp}{\mathcal R}
+\newcommand{\Ra}{\overline{\mathcal R}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\dd}{\,d}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\SU}{SU}
+
+\title[Spectral resolution of intersection energy]{Spectral Resolution and a Variational Principle
+ for Synthetic Arithmetic Intersection Energy}
+\author{OpenAI}
+\author{Gemini}
+\author{omoriray}
+\date{December 2026}
+
+\begin{document}
+\begin{abstract}
+For a non-CM elliptic curve over the rationals, we study the restriction
+energy of a profile on the product of the real line and the unit
+quaternions. Our results are conditional on the synthetic intersection
+theory and analytic inputs specified below from the OpenAI manuscript
+of December 19, 2026 on the Riemann hypothesis for elliptic curves.
+We bound the energy below by a convergent sum of squared Fourier
+coefficients over all nontrivial Peter--Weyl components and all
+critical zeros of the corresponding symmetric powers. Each signed
+ordinate contributes its multiplicity divided by twice the dimension
+of the representation. For finitely many prescribed coefficients the
+bound gives the exact infimum, even after taking the supremum over
+widths. An explicit nonnegative cosine wave of length \(L\) recovers
+any fixed noncentral multiplicity with one-sided error \(O(L^{-1})\),
+uniformly in the excess width.
+\end{abstract}
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+What is the least intersection energy required to prescribe a Fourier
+coefficient? In the central example of \cite[Theorem~11.1]{RH}, the
+coefficient is a quaternion and the cost per squared unit is the
+analytic rank of an elliptic curve. We consider the same question for
+simultaneous observations at different frequencies and in different
+representations. The answer separates into a sum over the observations.
+In particular a coefficient at a point where the corresponding
+\(L\)-function does not vanish can be prescribed at arbitrarily small
+energy cost.
+
+Fix an elliptic curve \(E/\Q\) without geometric complex multiplication.
+Write \(G=\SU(2)\) for the unit quaternions with Haar probability
+\(d\gamma\), and \(Z=\R\times G\) with \(d\kappa=dt\dd\gamma\).
+A profile \(P\) is a bounded, compactly supported, nonnegative lower
+semicontinuous function on \(Z\). Write
+\[
+ f_P(t,\gamma)=e^{t/2}P(t,\gamma),\qquad
+ \mu(P)=\int_Z P\dd\kappa,\qquad \nu(P)=\int_Z e^tP\dd\kappa .
+\]
+At width \(w=\mu(P)+t_0\), the energy \(E(P,t_0)\) is the cost of
+the restriction kernel less \(t_0\nu(P)\). Regularity means finiteness
+for some \(t_0>0\). Section~\ref{sec:inputs} specifies the cost and
+all the hypotheses on it. We distinguish the curve \(E\) from the
+two-argument functional \(E(P,t_0)\).
+
+For \(m\ge1\) put \(\pi_m=\Sym^m(\C^2)\), \(d_m=m+1\) and
+\(\chi_m=\tr\pi_m\). In unitary normalization set
+\begin{equation}\label{eq:orders}
+ L_m(s)=L(\Sym^m E,s+m/2),\qquad
+ r_m(u)=\ord_{s=1/2+iu} L_m(s).
+\end{equation}
+Let \(\Zeros=\{(m,u):m\ge1,\ u\in\R,\ r_m(u)>0\}\).
+The arithmetic argument is \((m+1)/2+iu\). The order at a
+nonzero value is zero, and \(r_m(-u)=r_m(u)\).
+
+In the real-valued part of the matrix coefficient space of \(\pi_m\)
+fix an orthonormal basis \(Y_{mk}\), \(1\le k\le d_m^2\), starting
+with \(Y_{m1}=\chi_m\). For \(m=1\) we fix specifically
+\(Y_{1k}(\gamma)=2\gamma_k\) in the ordered quaternion coordinates
+\((1,i,j,ij)\), with \(\gamma_1=\Re\gamma\).
+Section~\ref{sec:rect} verifies these choices.
+With \(\widehat g(u)=\int_\R g(t)e^{-iut}\dd t\), put
+\begin{equation}\label{eq:data}
+ a^P_{mk}(t)=\int_G f_P(t,\gamma)Y_{mk}(\gamma)\dd\gamma,\qquad
+ z^P_{mk,u}=\widehat{a^P_{mk}}(u).
+\end{equation}
+Write \(a_m^P=a^P_{m1}\). These time projections are bounded Borel
+functions of compact support. Reality gives
+\(z^P_{mk,-u}=\overline{z^P_{mk,u}}\).
+
+\begin{theorem}[Infinite-series Peter--Weyl spectral lower bound]\label{thm:lower}
+Assume the inputs of Section~\ref{sec:inputs} from the December 19,
+2026 manuscript \cite{RH}, with its normalized full restriction system
+and cofinite set \(\Primes\) of good primes fixed. For every regular
+profile \(P\) and every \(t_0>0\),
+\begin{equation}\label{eq:bound}
+ E(P,t_0)\ \ge\;
+ \sum_{(m,u)\in\Zeros}\frac{r_m(u)}{2d_m}
+       \sum_{k=1}^{d_m^2}|z^P_{mk,u}|^2
+ \ \ge\ \sum_{(m,u)\in\Zeros}\frac{r_m(u)}{2d_m}
+          |\widehat{a_m^P}(u)|^2 .
+\end{equation}
+Both series converge. The two spectral sums agree for profiles
+invariant under conjugation in the phase variable.
+\end{theorem}
+
+Let \(F\) be any finite set of pairs \((m,u)\) as in
+\eqref{eq:orders}, closed under \(u\mapsto-u\), including possibly
+points outside \(\Zeros\). Write \(F_m=\{u:(m,u)\in F\}\).
+In each nonempty block choose \(J_m\subseteq\{1,\ldots,d_m^2\}\).
+For prescribed complex numbers \(c_{mk,u}\) put
+\[
+ \begin{aligned}
+ \mathcal C(c)&=\{P\text{ regular}: z^P_{mk,u}=c_{mk,u}
+                  \text{ for }(m,u)\in F,\ k\in J_m\},\\
+ D(c)&=\sum_{(m,u)\in F}\frac{r_m(u)}{2d_m}
+                  \sum_{k\in J_m}|c_{mk,u}|^2 .
+ \end{aligned}
+\]
+
+\begin{theorem}[Exact spectral variational principle]\label{thm:var}
+Assume the inputs of Section~\ref{sec:inputs} from the December 19,
+2026 manuscript \cite{RH}, with the normalized full restriction
+system and \(\Primes\) fixed. The class \(\mathcal C(c)\) is nonempty
+exactly when \(c_{mk,-u}=\overline{c_{mk,u}}\) throughout.
+For such data and every \(t_0>0\),
+\begin{equation}\label{eq:var}
+ \inf_{P\in\mathcal C(c)}E(P,t_0)
+ =\inf_{P\in\mathcal C(c)}\sup_{s>0}E(P,s)=D(c).
+\end{equation}
+For each sufficiently large real \(L\) there is a single
+\(P_L\in\mathcal C(c)\) satisfying
+\begin{equation}\label{eq:squeeze}
+ 0\le E(P_L,s)-D(c)\le C/L\qquad\text{for every }s>0 .
+\end{equation}
+For character data alone, \(J_m=\{1\}\), all assertions remain
+valid upon restricting to class functions in the phase variable.
+\end{theorem}
+
+We make no claim of attainment of the infimum. The same value
+also equals \(\sup_{s>0}\inf_{P\in\mathcal C(c)} E(P,s)\).
+To measure \(r_m(\tau)\) for \(\tau>0\), one can prescribe
+\(\widehat{a_m^P}(\pm\tau)=\sqrt{d_m}\). At the center one prescribes
+only \(\widehat{a_m^P}(0)=\sqrt{2d_m}\). The following explicit wave
+allows the phase of the prescribed coefficient to vary with \(L\).
+
+\begin{theorem}[Oscillatory intersection waves]\label{thm:wave}
+Assume the inputs of Section~\ref{sec:inputs} from the December 19,
+2026 manuscript \cite{RH}, with the normalized full restriction
+system and \(\Primes\) fixed. Fix \(m\ge1\), \(d=d_m\) and
+\(\tau\in\R\setminus\{0\}\). For \(L\ge1\) let
+\(D_L=L+\sin(\tau L)/\tau\) and put
+\begin{equation}\label{eq:wave}
+ P_{L,\tau,m}(t,\gamma)=
+ \frac{2\sqrt d}{D_L}\,e^{-t/2}\ind_{(0,L)}(t)
+ \bigl(2d+\chi_m(\gamma)\cos(\tau(t-L/2))\bigr).
+\end{equation}
+This is a regular profile, and there is a constant \(C_{E,m,\tau}\)
+such that
+\begin{equation}\label{eq:wavebound}
+ 0\le E(P_{L,\tau,m},t_0)-r_m(\tau)
+ \le C_{E,m,\tau}/L\qquad(L\ge1,\ t_0>0).
+\end{equation}
+In particular \(t_0\) may vary arbitrarily with \(L\).
+\end{theorem}
+
+Throughout, constants may depend on the fixed system and omitted
+primes. Estimates for a finite frequency set may depend on the set,
+including separations between its frequencies, and on fixed coefficient
+bounds.
+
+\subsection*{Relation to the central formula}
+For the mixed degree \(q(P)=\int_Z\gamma f_P\dd\kappa\), the term
+\((1,0)\) in \eqref{eq:bound} is \(r_1(0)|q(P)|^2\).
+For finite sums of waves
+\(f_P=\sum_j\ind_{I_j}(b_j+4\langle\gamma,q_j\rangle)/|I_j|\),
+where \(|I_j|\ge1\) and \(b_j\ge8|q_j|\), the central theorem of
+\cite[lines 46931--46967]{RH} bounds the excess over this term by
+\(C_E(\sum_j b_j/\sqrt{|I_j|})^2\). Our lower bound applies to every
+regular profile and includes all nontrivial representations.
+Our upper bounds concern profiles constructed for the prescribed data.
+
+The proof uses the fixed-width comparison of \cite[Chap.~12,
+lines 47355--47436]{RH}. Averaging common right translates separates
+the angular variables. In time, smoothing just the added wave permits
+pairing with an arbitrary integrable projection. Removing the smoothing
+at two endpoints then gives a sharp rectangle estimate. This distinction
+lets us use smooth auxiliary waves for the lower bound and sharp
+windows for exact interpolation.
+
+\section{Preliminaries and imported inputs from synthetic intersection theory}\label{sec:inputs}
+
+All results below are conditional on the following inputs. References
+to lines count from one in \texttt{build/main.tex} of the dated release
+\cite{RH}. The hypotheses include the applicability of its restriction
+theorems and the analytic assertions used below. We give the entire
+interface needed in the proofs, taking kernel rank and degree as
+primitive. For the underlying arithmetic tensor geometry and the
+related Birch and Swinnerton-Dyer manuscript see \cite{ATG,BSD}.
+
+\subsection{The restriction system and its scope}
+Use the full families of \cite[Theorem~9.1, lines 44071--44093,
+44107--44117]{RH}, dividing rank and degree by each family's multiplier
+as in line 46914. We assume the common arithmetic system with extended
+specialization, the tensor rule for tilted slope laws, common primes,
+bandwidth, group, rotations, labels, evaluations and limiting law.
+We assume the generic kernel properties and the short-band germ
+estimate (10.7) required by Theorem~10.2
+\cite[lines 45807, 45927--45942, 45995]{RH}.
+
+Put \(R(t,\gamma)=e^t\), \(\rho=e^{t/2}\) and
+\(P_y(z)=P(zy^{-1})\) in the product group \(Z\).
+The restriction kernel \(K_w(P)\) imposes vanishing up to thickness
+\(P(z)\). For simple profiles one imposes the conditions on the
+corresponding slots. Approximation from below by dyadic heights in
+rank distance and intersection of the pullbacks to the width-\(w\)
+object give the general kernel. It depends only on the almost
+everywhere class of \(P\) \cite[lines 45219--45248, 45808--45823,
+46914--46927]{RH}.
+
+The distinction between global rank and local approximation will matter.
+Write \(L_p=\log p\) and let \(h_p\) denote the rotation at \(p\).
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item Proposition~9.18 of \cite[lines 45420--45431]{RH} gives joint
+measure \(d\kappa\dd v\) in phase and thickness, and
+\(|K_w(P)|=(w-\mu(P))_+\) for every profile. It also gives vague
+convergence of the translated measures
+\(\sum_p(L_p/p)\operatorname{law}(L_p-n,h_p)\) to \(d\kappa\).
+\item The simultaneous error estimate of Lemma~9.19
+\cite[lines 45520--45527]{RH} fixes \(w\), the window
+\(|L_p-n|\le C\) and a bound \(D_0\) on durations in units of
+\(L_p/p\). It concerns compact \(L^1\) families with common height
+and support bounds.
+\item In these units Proposition~9.20
+\cite[lines 45546--45554]{RH} compares aligned late and early
+thicknesses \(U,V\). At duration \(b\), the late kernel is contained
+in the early one if \(R(U-V)\ge b\) on \(\{V>0\}\) almost
+everywhere, with the roles exchanged for the reverse comparison.
+The suffix comparison at duration \(D\ge b\) requires
+\(R(U+V)\le D\) almost everywhere and uses
+\((U+V-b/R)_+\). These inclusions are subject to the stated local
+error. Lines 45936--45942 pass this error to the germ.
+\end{enumerate}
+We use the resulting global conclusions below for each individual
+profile. No compact-family estimate is applied to a growing window.
+
+\subsection{Cost and the increment inequality}
+Set
+\begin{equation}\label{eq:cost}
+ \begin{aligned}
+ h_w(P)&=-\deg K_w(P),& F_w(P)&=h_w(P)-w\nu(P),\\
+ \xi(P)&=\sup_{w>\mu(P)} F_w(P),&
+ E(P,t_0)&=F_{\mu(P)+t_0}(P)+\mu(P)\nu(P).
+ \end{aligned}
+\end{equation}
+We use Theorem~10.2(iii) and its consequences
+\cite[lines 45983--45985, 46038--46057, 46950--46957,
+46979--46996]{RH}. Energy is nonnegative, nondecreasing and concave
+in the excess width \(t_0>0\). Regularity is equivalent to finite
+\(\xi(P)\), hence implies finite energy at every such width.
+The zero profile has zero cost by neutrality
+\cite[lines 45231, 45539, 45788]{RH}. Regular profiles are closed
+under finite maxima and minima. The functional \(\xi\) is homogeneous
+of degree two and lower semicontinuous in \(L^1\) under common
+support and height bounds. Translation by \(y\) multiplies both
+\(h_w\) and \(\xi\) by \(R(y)\).
+
+At each \(p\in\Primes\), let \(\EE_p\) denote expectation for the
+evaluation probability of \cite[Theorem~6.8, lines 36094--36097]{RH}.
+The measurable phase \(h_p\in G\) satisfies
+\[
+ \Re h_p=\cos\theta_p=\frac{p+1-\#E(\mathbb F_p)}{2\sqrt p},
+ \qquad 0\le\theta_p\le\pi .
+\]
+Each evaluation uses powers of the same \(h_p\). With weights
+\(\omega_p=1\), define
+\begin{equation}\label{eq:prime}
+ \Rp(P)=\sum_{p\in\Primes,\ j\ge1} L_p
+ \int_Z R(z)P(z)\,\EE_p P(t+jL_p,\gamma h_p^j)\dd\kappa(z).
+\end{equation}
+Only finitely many lags contribute. For regular \(P,Q\) with
+log-frequency supports disjoint up to endpoints, split \(Q\) into
+regular pieces \(Q_J=\ind_J Q\) on finitely many disjoint sufficiently
+short open intervals fitting in single boxes. Endpoints can be ignored.
+For \(w>\mu(P+Q)\), Lemma~11.2 gives
+\begin{equation}\label{eq:increment}
+ F_w(P+Q)-F_w(P)\le\sum_J\xi(Q_J)
+             -\bigl(\Rp(P+Q)-\Rp(P)\bigr)_* .
+\end{equation}
+The star keeps all self-pairings of \(Q\) and only those mixed terms
+with \(L_p>d_P\), the diameter of the log-frequency support of \(P\).
+For \(P=0\) there are no mixed terms. See
+\cite[Proposition~9.21 and (11.3)--(11.4), lines 45571--45600,
+46998--47040]{RH}.
+
+\subsection{Two short-band estimates}
+Fix a system length \(\ell\le1/10\) such that every shorter band
+fits in a single box at bounded thickness. Fix \(0<h_0<\ell/10\)
+depending only on the system, small enough for \eqref{eq:increment}.
+On bounded nonnegative lower semicontinuous functions supported in
+a common band of length less than \(\ell\), the functional
+\[
+ A(U)=\xi(\sqrt U)+\int_Z RU\dd\kappa
+\]
+is nonnegative, homogeneous of degree one, subadditive and lower
+semicontinuous under the preceding \(L^1\) bounds. Fix a degree \(n\)
+and constants \(0<c<C\). If \(H\) is a real polynomial in the four
+coordinates restricted to \(G\), of degree at most \(n\), with
+\(c\le H\le C\), then for bounded open intervals \(J\)
+\begin{equation}\label{eq:static}
+ A(\ind_J R^{-1}H)\le C_{E,n,c,C,h_0}\qquad (|J|\le h_0).
+\end{equation}
+This is \cite[Lemma~11.3, (11.5), lines 47042--47068]{RH}.
+
+Write \(w_{p,j}=L_p p^{-j/2}\). For disjoint open intervals \(I,J\)
+of lengths at most \(h_0\), \(I\) on the left, and real restricted
+polynomials \(U,V\) of degree at most \(n\), each of Haar mean zero
+and bounded by one in absolute value, we assume
+\begin{equation}\label{eq:short}
+ \left|\sum_{p\in\Primes,\ j\ge1}w_{p,j}|I\cap(J-jL_p)|
+ \int_G U(\gamma)\,\EE_p V(\gamma h_p^j)\dd\gamma\right|
+ \le C_{E,n,h_0}.
+\end{equation}
+This is the polynomial case of \cite[Lemma~11.5, (11.11),
+lines 47211--47228]{RH}. All subsequent shorter lengths are chosen
+within this fixed range.
+
+\subsection{Analytic normalization and even measures}
+We use \cite[lines 275--313, 47263--47285, 47299--47311,
+47335--47338]{RH}. Twist geometric Frobenius on \(H^1\) by
+\(p^{-1/2}\) and form the symmetric power Weil--Deligne parameter
+\((\sigma_m,N'_m)\) on \(V_m\). The local factor is
+\(\det(1-p^{-s}\sigma_m(\mathrm{Fr}_p)|_{W_p})^{-1}\), where
+\(W_p=(\ker N'_m)^{I_p}\) is taken after the symmetric power.
+Let \(b_m(p^j)\) be the sum of the \(j\)-th powers of the reciprocal
+roots. Then \(|b_m(p^j)|\le d_m\), and at \(p\in\Primes\)
+\begin{equation}\label{eq:trace}
+ b_m(p^j)=\sum_{k=0}^m e^{i(m-2k)j\theta_p}=\chi_m(h_p^j)
+\end{equation}
+independently of the evaluation. The exponent of \(p\) in the
+conductor \(N_m\) is the Artin conductor exponent of \(\sigma_m\)
+plus \(\dim V_m^{I_p}-\dim W_p\). With
+\(\Gamma_\R(s)=\pi^{-s/2}\Gamma(s/2)\) and
+\(\Gamma_\C(s)=2(2\pi)^{-s}\Gamma(s)\), the completion is
+\[
+ \Lambda_m(s)=N_m^{s/2} L_m(s)
+ \prod_{0\le k<m/2}\Gamma_\C(s+(m-2k)/2)
+ \begin{cases}
+  1 & m\text{ odd},\\
+  \Gamma_\R(s+\epsilon) & m\text{ even},
+ \end{cases}
+\]
+where \(\epsilon\in\{0,1\}\) is congruent to \(m/2\) modulo two
+for even \(m\). We assume the non-CM conclusions of Theorem~11.6
+and its proof in \cite{RH}. The completion is entire, has self-dual
+reflection about \(1/2\), and has all zeros on \(\Re s=1/2\).
+The conductor and gamma factors are holomorphic and nonvanishing
+for \(\Re s>0\), so the orders in \eqref{eq:orders} agree with those
+of \(\Lambda_m\). The Euler product converges absolutely for
+\(\Re s>1\). For the automorphic input to continuation and reflection
+in higher degree see \cite[Theorem~A and Corollary~B]{NT}.
+
+For an even, locally finite signed or complex measure \(K\) and
+bounded compactly supported Borel functions define the bilinear form
+\begin{equation}\label{eq:pair}
+ K[g,v]=\int_\R K(ds)\int_\R g(x)v(x+s)\dd x,\qquad
+ K[I,J]=K[\ind_I,\ind_J].
+\end{equation}
+Local finiteness of total variation justifies Fubini on the compact
+lag range, symmetry, and changes on Lebesgue null sets. One factor
+may also be compactly supported \(L^1\) with a Borel representative
+if the other is bounded. For all primes put
+\begin{equation}\label{eq:measures}
+ \begin{aligned}
+ D_{p,j}&=w_{p,j}(\delta_{jL_p}+\delta_{-jL_p}),\\
+ \K_0&=\cosh(s/2)\dd s-\tfrac12\sum_{p,j}D_{p,j},\\
+ \K_m&=-\sum_{p,j} b_m(p^j)D_{p,j}\quad(m\ge1).
+ \end{aligned}
+\end{equation}
+A tilde restricts the prime sum to \(\Primes\). Each omitted prime
+costs finite total variation since
+\(\sum_{j\ge1}w_{p,j}=L_p/(\sqrt p-1)\).
+We import the scalar rectangle estimate
+\begin{equation}\label{eq:scalar}
+ |\K_0[I,J]|+|\Kt_0[I,J]|\ll 1+\min(|I|,|J|)
+\end{equation}
+for any bounded intervals \cite[Lemma~11.4, (11.8), lines
+47117--47150, 47201--47207]{RH}. This assumption includes the
+dependence of its proof on the scalar zero theorem used there
+\cite[lines 10226--10243]{RH}. We derive the oscillatory estimates
+for \(m\ge1\) below.
+
+\section{Oscillatory profiles, regularity and short-band costs}\label{sec:cost}
+
+The fixed polynomial in \eqref{eq:static} cannot directly absorb
+a time-dependent phase. We first decompose a positive moving
+polynomial into positive stationary pieces. The positivity is needed
+because subadditivity of \(A\) is available on a cone.
+
+\begin{lemma}\label{lem:moving}
+On \([a,b]\times G\) let \(H\) be a real restricted polynomial of
+degree at most \(n\) with \(C^1\) time-dependent coefficients.
+Suppose \(0<c<C\), \(c\le H\le C\) and \(|\partial_t H|\le D\).
+For \(J=(a,b)\) with \(|J|\le\delta<h_0\) and
+\(\delta(D+1)\le c/2\),
+\begin{equation}\label{eq:moving}
+ A(\ind_J R^{-1}H)\ll_{E,n,c,C,D,h_0}1 .
+\end{equation}
+The bound also holds for continuous monotone scalar \(H(t)\)
+with \(0\le H\le C\), without a positive lower bound or derivative
+condition.
+\end{lemma}
+
+\begin{proof}
+Write \(D_*=D+1\), \(\lambda=b-a\), and suppress \(\gamma\).
+For \(t\in J\),
+\[
+ H(t)=H(a)-\lambda D_*+
+       \int_a^b\bigl(D_*+\ind_{\{v<t\}}\partial_v H(v)\bigr)\dd v .
+\]
+The initial term is at least \(c/2\). For a tagged partition with
+interior tags \(v_i\) and lengths \(\Delta_i\), replace the integral by
+\[
+ \sum_i\Delta_i\bigl(\ind_{(a,v_i)}D_*
+       +\ind_{(v_i,b)}(D_*+\partial_v H(v_i))\bigr).
+\]
+Multiply the initial term by \(\ind_J\) and the whole sum by \(R^{-1}\).
+All pieces are nonnegative and lower semicontinuous. The polynomials
+in parentheses take values between \(1\) and \(2D+1\), so we may use
+the strict outer constants \(1/2\) and \(2D+2\) in \eqref{eq:static}.
+That estimate and subadditivity give a bound
+\(C_0+2C_1\sum_i\Delta_i\). At a tag at most one summand is lost,
+of size bounded by a constant times the mesh before multiplication
+by \(R^{-1}\). Riemann convergence and domination on the fixed band
+give \(L^1\) convergence with common height and support bounds.
+Lower semicontinuity proves \eqref{eq:moving} independently of \(a\).
+
+For \(C>0\) approximate \(\ind_J H\) by
+\((C/N)\sum_{i=1}^N\ind_{J\cap\{H>iC/N\}}\).
+Each nonempty set is an open interval. After multiplication by
+\(R^{-1}\), use \eqref{eq:static} with polynomial \(1\) and bounds
+\(1/2,2\), then pass to the limit as above. For \(C=0\) use \(A(0)=0\).
+\end{proof}
+
+\subsection{Two families of windows}
+For nonempty finite symmetric \(F\), choose
+\begin{equation}\label{eq:width}
+ 0<h<h_0,\qquad 2h<\log 2,\qquad
+ h\max_{(m,u)\in F}|u|<\pi .
+\end{equation}
+Let \(T_h(x)=(h-|x|)_+\). Its bilateral Laplace transform and its
+values on the imaginary axis are
+\[
+ A_h(z)=\left(\frac{2\sinh(hz/2)}{z}\right)^2,\qquad
+ c_h(u)=A_h(iu)=
+ \begin{cases}
+ (2\sin(hu/2)/u)^2 & u\ne0,\\
+ h^2 & u=0 .
+ \end{cases}
+\]
+Indeed \(T_h\) is the convolution of \(\ind_{(0,h)}\) with its
+reflection. All target \(c_h(u)\) are positive. For \(I=(T,T+L)\),
+\(L\ge1\), define
+\begin{equation}\label{eq:windows}
+ \begin{aligned}
+ v_{u,I}(t)&=\ind_I(t)e^{iut},&
+ \psi_{u,I}&=c_h(u)^{-1}T_h*v_{u,I},\\
+ I^+&=(T-2h,T+L+2h),&
+ \eta_I&=h^{-2}T_h*\ind_{I^+}.
+ \end{aligned}
+\end{equation}
+Use either the sharp pair \((b_{u,I},b_{*,I})=(v_{u,I},\ind_I)\)
+or the smoothed pair \((\psi_{u,I},\eta_I)\) throughout a profile.
+The extra margins in \(I^+\) make \(\eta_I=1\) everywhere the
+smoothed angular terms can be nonzero.
+
+Choose bounded coefficients \(\beta_{mk,u}\), possibly depending on
+\(L,T\), with \(\beta_{mk,-u}=\overline{\beta_{mk,u}}\).
+Unless restricted, sums over \(k\) run through the whole block.
+Define \(Q\) by
+\begin{equation}\label{eq:trial}
+ L f_Q(t,\gamma)=B b_{*,I}(t)+
+ \sum_{(m,u)\in F}\sum_k\beta_{mk,u} b_{u,I}(t)Y_{mk}(\gamma).
+\end{equation}
+If \(|\beta_{mk,u}|\le M_{mk,u}\), one choice is
+\[
+ B=1+\sum_{(m,u)\in F}\sum_k M_{mk,u}\|Y_{mk}\|_\infty
+                          \max\{1,h^2/c_h(u)\}.
+\]
+We also allow a uniformly bounded nonnegative real constant
+\(B=B_{L,T}\), independent of \(t,\gamma\), provided the entire
+right side of \eqref{eq:trial} has a uniform positive lower bound on
+the open interval where the scalar window is one. This freedom
+does not extend to arbitrary bounded time-dependent bases.
+
+\begin{proposition}\label{prop:cost}
+Both choices in \eqref{eq:trial} give regular profiles. They admit
+a subdivision as in \eqref{eq:increment} with
+\begin{equation}\label{eq:total}
+ \sum_J \xi(Q_J)\le\sum_J A(Q_J^2)\ll L^{-1},
+\end{equation}
+uniformly in the location, length and coefficients subject to the
+stated bounds.
+\end{proposition}
+
+\begin{proof}
+Conjugate symmetry makes the right side real. The displayed choice
+of \(B\) leaves a margin of at least one on the plateau since
+\(\|\psi_{u,I}\|_\infty\le h^2/c_h(u)\). The sharp profile takes
+value zero at the endpoints and is lower semicontinuous. For the
+smoothed one, \(0\le\eta_I\le1\), with plateau
+\([T-h,T+L+h]\) and monotone transitions of length \(2h\) on each
+side. On these transitions only the scalar term remains.
+The derivative \(T_h'*v_{u,I}\) is continuous by translation
+continuity in \(L^1\) of \(T_h'\), and is bounded by \(2h\).
+
+On the open plateau write \(H_1=Lf_Q\). By the polynomial description
+proved in Section~\ref{sec:rect}, it has bounded degree and extends
+from the interior with \(C^1\) coefficients to the closed plateau.
+Bounds on \(\partial_t H_1\) follow by summing the coefficient bounds
+times \(\|Y_{mk}\|_\infty\) and either \(|u|\) or \(2h/c_h(u)\).
+Thus \(H=H_1^2\) satisfies Lemma~\ref{lem:moving} with fixed
+\(0<c<C\) and a fixed \(D\) bounding
+\(2\|H_1\|_\infty\|\partial_t H_1\|_\infty\). Choose \(0<\delta\le h\)
+so that \(\delta(D+1)\le c/2\). Split at transition points and
+subdivide each piece into intervals of length at most \(\delta\),
+using \(O(1+L/\delta)\) intervals. On each,
+\(Q_J^2=L^{-2}\ind_J R^{-1}H\). The lemma, including its scalar
+case on the wings, bounds \(A(Q_J^2)\) by \(O(L^{-2})\).
+This proves \eqref{eq:total}.
+
+Each \(\xi(Q_J)\) is finite since it is also bounded below by
+\(-\mu(Q_J)\nu(Q_J)\). The finite maximum of the pieces is regular
+and agrees with \(Q\) off finitely many endpoint fibers. The kernel
+is unchanged there, proving regularity of \(Q\).
+\end{proof}
+
+\section{The sharp oscillatory rectangle formula and the spectral explicit formula}\label{sec:rect}
+
+\subsection{Angular coordinates and common translations}
+We recall the finite-dimensional part of Peter--Weyl theory
+\cite{PW,Fol} to fix all constants. The representation \(\pi_m\)
+is irreducible. In the homogeneous polynomial model the torus has
+distinct monomial weights, and the operators \(X\partial_Y\) and
+\(Y\partial_X\) of the complexified Lie algebra connect successive
+monomials. A nonzero invariant subspace contains one weight vector
+by torus projection and therefore contains them all. Different
+degrees have different dimensions. Averaging
+\(\pi_m(g)A\pi_n(g)^*\) gives an intertwiner, zero for \(m\ne n\)
+and \((\tr A/d_m)I_{d_m}\) for \(m=n\). Taking matrix units gives
+\begin{equation}\label{eq:schur}
+ \int_G(\pi_m)_{ab}\overline{(\pi_n)_{cd}}\dd\gamma
+ =\delta_{mn}\delta_{ac}\delta_{bd}/d_m .
+\end{equation}
+The defining representation is equivalent to its complex conjugate
+via \(\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)\).
+Taking symmetric powers shows that the coefficient space is closed
+under conjugation. Since every member is the sum of its real part
+and \(i\) times its imaginary part, the real-valued subspace has
+real dimension \(d_m^2\). Its members are restricted polynomials
+of degree at most \(m\). They have mean zero for \(m\ge1\) by
+orthogonality to the trivial representation. The real character
+\(\chi_m\) has norm one by \eqref{eq:schur}, so it extends to a real
+orthonormal basis.
+
+For \(m=1\) the matrix entries are the coordinates of
+\[
+ \begin{pmatrix}
+ \gamma_1+i\gamma_2&\gamma_3+i\gamma_4\\
+ -\gamma_3+i\gamma_4&\gamma_1-i\gamma_2
+ \end{pmatrix}.
+\]
+Haar probability is uniform surface measure on the unit sphere in
+\(\R^4\), since multiplication by unit quaternions is orthogonal.
+Sign symmetry and \(\sum_k\gamma_k^2=1\) give
+\(\int_G\gamma_k\gamma_l\dd\gamma=\delta_{kl}/4\).
+Consequently the fixed basis \(Y_{1k}=2\gamma_k\) is orthonormal
+and starts with \(\chi_1\). In precisely these coordinates,
+\begin{equation}\label{eq:adapted}
+ z^P_{1k,0}=2\int_Z f_P(t,\gamma)\gamma_k\dd\kappa=2q(P)_k .
+\end{equation}
+For a different real orthonormal basis \(Y'_1=O Y_1\) the vector is
+\(z'_{1,\cdot,0}=2Oq(P)\), \(O\in O(4)\). Only the squared norm
+\(4|q(P)|^2\) is needed for the central contribution.
+
+More generally, if \(M_m(u)=\int_Z f_Pe^{-iut}\pi_m(\gamma)^*\dd\kappa\),
+a unitary change between orthonormal bases in \eqref{eq:schur} gives
+\[
+ \sum_k |z^P_{mk,u}|^2=d_m\|M_m(u)\|_{\mathrm{HS}}^2,\qquad
+ \widehat{a_m^P}(u)=\tr M_m(u).
+\]
+For a class function \(M_m(u)\) commutes with the representation,
+so is scalar. The two expressions in \eqref{eq:bound} then coincide.
+
+Average \eqref{eq:increment} after translating both profiles on the
+right by \((0,g)\), \(g\in G\). The costs, masses, comasses,
+subdivision and prime cutoff are unchanged. The substitution
+\(\gamma\mapsto\gamma g\) conjugates the rotation \(v=h_p^j\) to
+\(gvg^{-1}\). By the intertwiner calculation,
+\begin{equation}\label{eq:average}
+ \int_G Y_{mk}(\gamma gvg^{-1})\dd g
+       =\frac{\chi_m(v)}{d_m}Y_{mk}(\gamma).
+\end{equation}
+The same holds for \(v^{-1}\), since \(\chi_m\) is real.
+Thus angular cross terms between distinct \((m,k)\) vanish exactly.
+We need no conjugation invariance of the evaluation law of \(h_p\).
+All integrands are measurable and bounded, with finitely many lags.
+
+Let \(\Ra(P)\) be the resulting average of \(\Rp(P)\), and write
+\(S(P)=\mu(P)\nu(P)-\Ra(P)\). Put \(p_0(t)=\int_G f_P(t,\gamma)\dd\gamma\).
+For \(Q\) with finite expansion
+\(f_Q=q_0+\sum_{m,k}q_{mk}Y_{mk}\) we obtain
+\begin{equation}\label{eq:angular}
+ \begin{aligned}
+ S(Q)&=\Kt_0[q_0,q_0]
+       +\sum_{m,k}\frac{1}{2d_m}\Kt_m[q_{mk},q_{mk}],\\
+ S(P+Q)-S(P)-S(Q)&=2\Kt_0[p_0,q_0]
+       +\sum_{m,k}\frac{1}{d_m}\Kt_m[a^P_{mk},q_{mk}].
+ \end{aligned}
+\end{equation}
+Indeed symmetrizing \(e^{(y-x)/2}\) in \(\mu(Q)\nu(Q)\) gives the
+hyperbolic cosine. At lag \(\lambda=jL_p\) the product of the time
+weights is \(e^x e^{-x/2}e^{-(x+\lambda)/2}=p^{-j/2}\).
+Equations \eqref{eq:trace} and \eqref{eq:average} give the factor
+\(b_m(p^j)/d_m\) for a forward crossing. For the reversed mixed
+term change the phase variable to transfer the inverse rotation
+to \(Q\), then translate time. This supplies the negative lag.
+In a self-pairing the two lag integrals are equal, whereas
+\eqref{eq:prime} counts only the positive one. Hence the coefficient
+of the even kernel is
+\(\kappa_m=1/(2d_m)=1/(2(m+1))\). This computation expands only
+\(Q\), so \(P\) can be arbitrary.
+
+\subsection{Comparison at the original width}
+Suppose \(Q\) is to the right of \(P\) with a positive gap.
+Then \(P+Q=P\vee Q\) is regular if both profiles are regular.
+Add the exact change
+\(\mu(P)\nu(Q)+\mu(Q)\nu(P)+\mu(Q)\nu(Q)\) to both sides of
+the averaged \eqref{eq:increment}. For \(t_0=w-\mu(P)>\mu(Q)\)
+this gives
+\begin{equation}\label{eq:compare}
+ \begin{aligned}
+ -E(P,t_0)&\le E(P+Q,t_0-\mu(Q))-E(P,t_0)\\
+ &\le S(P+Q)-S(P)+\sum_J\xi(Q_J)+\mathcal D .
+ \end{aligned}
+\end{equation}
+Here the first inequality follows from nonnegativity. The omitted
+mixed prime sum satisfies
+\begin{equation}\label{eq:deleted}
+ 0\le\mathcal D\le
+ \|f_P\|_1\|f_Q\|_\infty
+ \sum_{\substack{p\in\Primes\\ L_p\le d_P}}\frac{L_p}{\sqrt p-1}.
+\end{equation}
+Only a forward crossing from \(P\) to \(Q\) can contribute. The
+cutoff is on \(L_p\), so we sum \emph{all} powers of each discarded
+prime. In particular the possibly large comass of \(Q\) has already
+been included in \(S\). With \(P=0\) there is no deletion, giving
+\begin{equation}\label{eq:upper}
+ E(Q,s)\le S(Q)+\sum_J\xi(Q_J)\qquad(s>0).
+\end{equation}
+
+\subsection{From short rectangles to a local pole}
+Fix \(m\ge1\) and \(h\) as in \eqref{eq:width}. For either
+\(K=\K_m\) or \(K=\Kt_m\), we claim
+\begin{equation}\label{eq:small}
+ |K[I,J]|\ll1\qquad(|I|,|J|\le h).
+\end{equation}
+For ordered disjoint intervals use \(U=V=\chi_m/d_m\) in
+\eqref{eq:short}. By \eqref{eq:schur},
+\(\int_G\chi_m(\gamma)\chi_m(\gamma v)\dd\gamma=\chi_m(v)/d_m\),
+so the normalized correlation is \(b_m(p^j)/d_m^3\).
+Only positive lags occur. Reverse the order by symmetry.
+For overlapping intervals the diameter is at most \(2h<\log 2\),
+so no lag occurs. Restoring omitted primes costs \(O(1)\).
+
+For complex BV functions on the respective open intervals, extended
+by zero, it follows that
+\begin{equation}\label{eq:bv}
+ |K[g,v]|\ll(\|g\|_\infty+\Var g)(\|v\|_\infty+\Var v).
+\end{equation}
+Here \(dg\) is the finite complex measure representing the
+distributional derivative on the interior and \(\Var g=|dg|((a,b))\)
+is its total variation for \(I=(a,b)\). Indeed almost everywhere
+\[
+ g=g(a+)\ind_{(a,b)}+\int_{(a,b)}\ind_{(s,b)}\dd g(s).
+\]
+Expand both factors and use \eqref{eq:small} and Fubini. Restricting
+a piece and extending by zero adds at most \(2\|g\|_\infty\) in
+endpoint jumps. We use this convention also for complex exponential
+errors below.
+
+Following the triangular sum in \cite[(11.12), lines 47313--47332]{RH},
+form the all-prime function
+\[
+ B_m(x)=\sum_{p,j} w_{p,j}b_m(p^j) T_h(x-jL_p).
+\]
+It vanishes on \(x\le0\), and for \(x\ge0\) equals
+\(-\K_m[(0,h),(x,x+h)]\). Thus it is bounded. Since each triangle
+lies in the positive half-line, for \(\Re z>1/2\) we have
+\begin{equation}\label{eq:laplace}
+ \begin{aligned}
+ \mathcal L B_m(z)&=\int_0^\infty B_m(x)e^{-zx}\dd x\\
+ &=A_h(z)\sum_{p,j}L_p b_m(p^j)p^{-j(1/2+z)}
+ =-A_h(z)\frac{L'_m}{L_m}(1/2+z).
+ \end{aligned}
+\end{equation}
+Absolute convergence justifies differentiation of the Euler
+logarithm, where differentiation cancels the factor \(1/j\).
+For general background on this explicit formula method see \cite{IK}.
+Boundedness of \(B_m\) gives holomorphy of the integral on \(\Re z>0\),
+so the identity continues there. At every fixed target \(u\),
+isolation of zeros gives
+\begin{equation}\label{eq:pole}
+ \mathcal L B_m(iu+z)=-c_h(u)r_m(u)/z+H_u(z),
+ \qquad H_u\text{ holomorphic near }0 .
+\end{equation}
+The pole is absent when \(r_m(u)=0\).
+
+\begin{lemma}[Uniform interval integrals]\label{lem:primitive}
+Let \(b\in L^\infty(\R)\) vanish almost everywhere on
+\((-\infty,0)\). Suppose its one-sided Laplace transform \(H\)
+extends holomorphically from \(\Re z>0\) to a disk \(|z|<\eta\).
+Then \(\sup_V|\int_V b(x)\dd x|<\infty\), over all bounded intervals.
+\end{lemma}
+
+\begin{proof}
+Choose \(\theta\in C_c^\infty((-\eta/2,\eta/2))\) with
+\(\theta(0)=1\). Its inverse Fourier transform
+\(k(x)=(2\pi)^{-1}\int\theta(\xi)e^{i\xi x}\dd\xi\) is rapidly
+decreasing and has integral one. For \(\epsilon>0\), Fubini gives
+\[
+ (k*(e^{-\epsilon\,\cdot}b))(x)
+ =\frac{1}{2\pi}\int\theta(\xi)H(\epsilon+i\xi)e^{i\xi x}\dd\xi .
+\]
+As \(\epsilon\downarrow0\), use domination on the left and uniform
+convergence on the compact frequency support on the right. Thus
+\(k*b\) is the inverse transform of the smooth compactly supported
+function \(\theta(\xi)H(i\xi)\), and belongs to \(L^1\).
+Since \(|V\triangle(V-s)|\le2|s|\),
+\[
+ \left|\int_V(b-k*b)\right|\le
+ 2\|b\|_\infty\int_\R |s k(s)|\dd s .
+\]
+Adding \(\|k*b\|_1\) gives the assertion.
+\end{proof}
+
+Apply the lemma to
+\(b(x)=B_m(x)e^{-iux}+c_h(u)r_m(u)\ind_{[0,\infty)}(x)\).
+The two principal parts cancel by \eqref{eq:pole}. Thus
+\[
+ \int_V B_m(x)e^{-iux}\dd x
+ =-c_h(u)r_m(u)|V\cap(0,\infty)|+O(1).
+\]
+For \(W_m=\K_m*T_h\) we have
+\(W_m(x)=-B_m(x)-B_m(-x)\).
+Using both signs of \(u\) and reflecting the second half gives
+\begin{equation}\label{eq:interval}
+ \int_V W_m(x)e^{iux}\dd x=c_h(u)r_m(u)|V|+O(1).
+\end{equation}
+The two half-line lengths add to \(|V|\), also at \(u=0\).
+The formula holds for \(\Kt_m*T_h\) as well, since the difference
+has \(L^1\) norm at most \(h^2\|\K_m-\Kt_m\|_{\mathrm{TV}}\).
+Only a neighborhood of the chosen ordinate entered the proof.
+
+\subsection{Removing the smoothing}
+For either kernel \(K=\K_m,\Kt_m\), compactly supported
+\(g\in L^1(\R)\) and \(I=(T,T+L)\), Fubini and \eqref{eq:interval}
+give
+\begin{equation}\label{eq:smooth}
+ \begin{aligned}
+ K[g,\psi_{u,I}]
+ &=\frac1{c_h(u)}\int g(x)e^{iux}
+           \int_{I-x}(K*T_h)(s)e^{ius}\dd s\dd x\\
+ &=r_m(u)L\,\widehat g(-u)+O(\|g\|_1).
+ \end{aligned}
+\end{equation}
+Indeed the inner variable is \(s=y-x\) for \(y\in I\).
+The uniformity in \(I-x\) is essential. The argument works for
+every positive length since \eqref{eq:interval} does.
+For the scalar term we have
+\begin{equation}\label{eq:scalar-smooth}
+ |\Kt_0[g,\eta_I]|\ll_h\|g\|_1 .
+\end{equation}
+To see this, factor the triangle into the two interval indicators.
+At each \(x\) the integral against \(\Kt_0(d\lambda)\) of
+\(\eta_I(x+\lambda)\) equals
+\(h^{-2}\int_0^h\Kt_0[(x-s,x-s+h),I^+]\dd s\), bounded by
+\eqref{eq:scalar}. Neither estimate requires variation bounds on \(g\).
+
+\begin{proposition}[Sharp oscillatory rectangles]\label{prop:rect}
+Let \(I,J\) be bounded open intervals of lengths \(X,Y\).
+For fixed \(u,v\in\R\), with \(h\) chosen for these frequencies,
+and either kernel \(K=\K_m,\Kt_m\),
+\begin{equation}\label{eq:sharp}
+ K[v_{v,I},v_{u,J}]
+ =r_m(u)Y\int_I e^{i(v+u)x}\dd x+O(1+X).
+\end{equation}
+For \(\tau\ne0\), let \(g=\ind_I\cos(\tau t-\varphi)\) and
+\(v_*=\ind_J\cos(\tau t-\psi)\). Uniformly in positions and phases,
+\begin{equation}\label{eq:cos}
+ K[g,v_*]=2r_m(\tau)\Re\bigl(\widehat g(\tau)
+       \overline{\widehat{v_*}(\tau)}\bigr)+O(1+\min(X,Y)).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For \(J=(a,b)\) set \(e_\sigma=T_h*v_{\sigma,J}-c_h(\sigma)v_{\sigma,J}\).
+Full convolution away from the endpoints shows that its support lies
+in \([a-h,a+h]\cup[b-h,b+h]\). Its supremum norm is bounded by
+\(h^2+c_h(\sigma)\). On any segment of length at most \(h\) its
+complex total variation is at most
+\(2h^2+c_h(\sigma)(|\sigma|h+2)\), using
+\(\|T_h'\|_1=2h\) and both jumps of the sharp exponential.
+Partition the union into \(O(1)\) disjoint short pieces, allowing
+overlap of the original endpoint neighborhoods. Cut \(I\) into
+\(O_h(1+X)\) such pieces. On each, the interior variation of the
+first exponential is at most \(|v|h\). By \eqref{eq:bv},
+\(|K[v_{v,I},e_u]|\ll1+X\). Subtract this error from the smoothed
+pairing in \eqref{eq:smooth} after multiplying by \(c_h(u)\), then
+divide by \(c_h(u)>0\). This proves \eqref{eq:sharp}.
+
+By symmetry assume \(X\le Y\). Expanding both cosines in
+\eqref{eq:sharp} yields the main term
+\(r_m(\tau)Y\Re(e^{i\psi}\widehat g(\tau))\).
+Since
+\(\widehat{v_*}(\tau)=Ye^{-i\psi}/2+O(1/|\tau|)\) and
+\(|\widehat g(\tau)|\le X\), replacing it by the main term of
+\eqref{eq:cos} costs \(O_{m,\tau}(X)\).
+\end{proof}
+
+\subsection{The finite spectral formula}
+For either family in \eqref{eq:windows} on a single interval,
+\begin{equation}\label{eq:orth}
+ L^{-2}\Kt_m[b_{v,I},b_{u,I}]
+ =r_m(u)\ind_{\{v=-u\}}+O(L^{-1})\qquad(u,v\in F_m).
+\end{equation}
+For sharp windows this follows from \eqref{eq:sharp}, since outside
+resonance the exponential integral is bounded by \(2/|v+u|\).
+For smoothed windows use \eqref{eq:smooth} with
+\[
+ \widehat{\psi_{v,I}}(-u)=\frac{c_h(u)}{c_h(v)}
+             \int_I e^{i(v+u)x}\dd x,\qquad
+ \|\psi_{v,I}\|_1\le h^2 L/c_h(v).
+\]
+The ratio is one at resonance. The opposite signs come from the
+bilinear convention in \eqref{eq:pair}.
+
+Substituting \eqref{eq:trial} into \eqref{eq:angular} now gives
+\begin{equation}\label{eq:self}
+ S(Q)=\sum_{(m,u)\in F}\frac{r_m(u)}{2d_m}
+           \sum_k|\beta_{mk,u}|^2+O(L^{-1}).
+\end{equation}
+Indeed each resonant product is
+\(\beta_{mk,-u}\beta_{mk,u}=|\beta_{mk,u}|^2\). The scalar self-term
+is \(O((1+L)/L^2)\) by \eqref{eq:scalar} for sharp windows and by
+\eqref{eq:scalar-smooth} with \(\|\eta_I\|_1=L+4h\) for smoothed ones.
+For the smoothed family and arbitrary fixed \(P\),
+\begin{equation}\label{eq:mixed}
+ S(P+Q)-S(P)-S(Q)
+ =\sum_{(m,u)\in F}\frac{r_m(u)}{d_m}
+       \sum_k\beta_{mk,u}\overline{z^P_{mk,u}}+O_P(L^{-1}).
+\end{equation}
+This follows from \eqref{eq:smooth} and \eqref{eq:scalar-smooth}
+applied to \(a^P_{mk}\) and \(p_0\). The error is bounded by a fixed
+multiple of \((\|p_0\|_1+\sum_{m,k}\|a^P_{mk}\|_1)/L\), with only
+the selected blocks included. Conjugate symmetry makes the sum real.
+Thus angular orthogonality is exact, while distinct temporal
+frequencies decouple up to the stated error.
+
+\section{Proof of the spectral lower bound}\label{sec:lower}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+We first prove the bound for a finite symmetric \(F\), allowing
+observations outside \(\Zeros\). The empty set and the
+zero profile follow from nonnegativity. Otherwise set
+\[
+ D_P(F)=\sum_{(m,u)\in F}\frac{r_m(u)}{2d_m}
+                      \sum_k |z^P_{mk,u}|^2,\qquad
+ \beta_{mk,u}=-z^P_{mk,u}.
+\]
+These are fixed data for the smoothed wave \(Q\) in \eqref{eq:trial}.
+The order of choices and limits is
+\[
+ (P,F,t_0)\ \longrightarrow\ h\ \longrightarrow\ \delta\;
+ \longrightarrow\ T\ \longrightarrow\ L\to\infty .
+\]
+More precisely, fix \(w=\mu(P)+t_0\), choose \(h\) by \eqref{eq:width},
+then the base and the mesh \(\delta\) of Proposition~\ref{prop:cost}.
+Take \(T\) fixed with \(T-3h\) strictly to the right of the support
+of \(P\) in time. Only \(L\) now varies. Since every angular component
+has mean zero,
+\[
+ \mu(Q)=\frac B L\int_\R e^{-t/2}\eta_I(t)\dd t
+       \le\frac{2B}{L}e^{-(T-3h)/2}.
+\]
+Thus eventually \(\mu(Q)<t_0\), as required to use the original
+width in \eqref{eq:compare}. Also \(\|f_Q\|_\infty\le2B/L\), so
+\eqref{eq:deleted} is \(O_P(L^{-1})\) for these fixed choices.
+
+The self-term \eqref{eq:self} contributes \(D_P(F)\), and the mixed
+term \eqref{eq:mixed} contributes \(-2D_P(F)\), up to errors of
+order \(L^{-1}\). No estimate for \(S(P)\) by itself is needed.
+Combining \eqref{eq:total} and \eqref{eq:compare} therefore gives
+\[
+ -E(P,t_0)\le -D_P(F)+O_P(L^{-1}).
+\]
+Let \(L\to\infty\) to obtain \(E(P,t_0)\ge D_P(F)\).
+The auxiliary length threshold may depend on \(t_0\).
+
+Only after this exact finite inequality is established do we take
+\[
+ F_N=\{(m,u)\in\Zeros:m\le N,\ |u|\le N\}\uparrow\Zeros .
+\]
+Each set is finite by isolation of zeros of the nonzero entire
+functions \(\Lambda_m\), and symmetric by reflection. The partial
+sums increase and are bounded by the same finite \(E(P,t_0)\).
+Monotone convergence gives the first inequality of \eqref{eq:bound}.
+Retaining only \(k=1\) gives the second, with the class function
+assertion proved in Section~\ref{sec:rect}. No uniform error in
+the representation degree or in the spacing of zeros is required.
+\end{proof}
+
+\section{Exact finite constraints and the variational principle}\label{sec:var}
+
+The auxiliary wave used above need only cancel a limiting quadratic
+form. To impose the observations exactly at finite length we invert
+a Gram matrix before constructing the profile.
+
+\begin{proof}[Proof of Theorem~\ref{thm:var}]
+The conjugacy conditions, including real data at zero, are necessary
+by \eqref{eq:data}. Assume them henceforth. Empty data are realized
+by \(P=0\). For nonempty data extend each vector by zero on the
+unprescribed coordinates in its block. The finite lower bound proved
+in Section~\ref{sec:lower} implies \(E(P,s)\ge D(c)\) for every
+feasible \(P\) and \(s>0\), regardless of the actual values of its
+unprescribed coordinates.
+
+On \(I=(0,L)\), let the rows and columns of \(G^{(m)}\) be indexed
+by \(F_m\) and set
+\begin{equation}\label{eq:gram}
+ G^{(m)}_{uv}=\frac1L\int_0^L e^{i(v-u)t}\dd t
+ =\begin{cases}
+ 1 & u=v,\\
+ \dfrac{e^{i(v-u)L}-1}{i(v-u)L} & u\ne v .
+ \end{cases}
+\end{equation}
+This is the Gram matrix of the normalized exponentials. Write
+\[
+ C_F=\max_{(m,u)\in F}\sum_{\substack{v\in F_m\\v\ne u}}
+           \frac{2}{|v-u|}.
+\]
+In the maximum absolute row-sum norm,
+\(\|G^{(m)}-\mathrm{Id}\|_\infty\le C_F/L\).
+For \(L\ge\max(1,2C_F)\) the Neumann series gives
+\[
+ \|(G^{(m)})^{-1}\|_\infty\le2,\qquad
+ \|(G^{(m)})^{-1}-\mathrm{Id}\|_\infty\le 2C_F/L .
+\]
+
+On \(\C^{F_m}\) define the antilinear involution
+\((Jx)_u=\overline{x_{-u}}\). Since
+\(G^{(m)}_{-u,-v}=\overline{G^{(m)}_{uv}}\), reindexing \(v\)
+by \(-v\) gives \(G^{(m)}J=JG^{(m)}\). Its inverse commutes
+with \(J\) as well. Both maps therefore preserve the real subspace
+\(\Fix(J)\), and their restrictions are mutual inverses there.
+For each \(m,k\), solve
+\begin{equation}\label{eq:solve}
+ \beta_{mk,\cdot}=(G^{(m)})^{-1}c_{mk,\cdot}
+                 =c_{mk,\cdot}+O_{F,c}(L^{-1})\quad\text{in }\Fix(J).
+\end{equation}
+
+Use the sharp profile \eqref{eq:trial} with the common coefficient
+bound \(2\max_{m,k,u}|c_{mk,u}|\) to choose \(B\). Proposition
+\ref{prop:cost} gives nonnegativity and regularity. Orthogonality
+removes the scalar base and every other coordinate, leaving exactly
+\[
+ z^{P_L}_{mk,u}=\frac1L\sum_{v\in F_m}\beta_{mk,v}
+                   \int_0^L e^{i(v-u)t}\dd t=c_{mk,u}.
+\]
+Hence the data are attained for every sufficiently large \(L\).
+Unprescribed coordinates have zero solution, so character data yield
+a class function.
+
+For the same \(P_L\) and each \(s>0\) use \(w=\mu(P_L)+s\)
+in \eqref{eq:upper}. Equations \eqref{eq:total}, \eqref{eq:self}
+and \eqref{eq:solve} give
+\[
+ D(c)\le E(P_L,s)
+ \le\sum_{(m,u)\in F}\frac{r_m(u)}{2d_m}
+        \sum_k|\beta_{mk,u}|^2+O(L^{-1})
+ =D(c)+O(L^{-1}).
+\]
+The last equality follows from
+\(\bigl||\beta|^2-|c|^2\bigr|\le(|\beta|+|c|)|\beta-c|\)
+and finite summation. Neither error depends on \(s\). This proves
+\eqref{eq:squeeze}. Taking the supremum over all \(s>0\) for this
+one profile and then letting \(L\to\infty\) proves \eqref{eq:var}.
+\end{proof}
+
+\section{Noncentral zero multiplicities via oscillatory intersection waves}\label{sec:wave}
+
+\begin{proof}[Proof of Theorem~\ref{thm:wave}]
+Set \(\varphi=\tau L/2\). The centered phase gives
+\begin{equation}\label{eq:DL}
+ D_L=2\int_0^L\cos^2(\tau t-\varphi)\dd t,\qquad
+ (1-1/\pi)L\le D_L\le 2L .
+\end{equation}
+Indeed \(\sin x\ge0\) on \([0,\pi]\) and \(\sin x/x\ge-1/\pi\)
+for \(x>\pi\), applied to \(x=|\tau|L\). The parenthesis in
+\eqref{eq:wave} lies between \(d\) and \(3d\), with derivative
+bounded by \(d|\tau|\). On \(I=(0,L)\), write
+\(H_1=Lf_{P_{L,\tau,m}}\). Then \(H_1\) lies between \(d\sqrt d\)
+and \(M=6d\sqrt d/(1-1/\pi)\), with
+\(|\partial_t H_1|\le M|\tau|/3\).
+For \(H=H_1^2\) one may take \(c=d^3\), \(C=M^2\) and
+\(D=2M^2|\tau|/3\). In this case choose \(h\) after \(m,\tau\)
+so that
+\[
+ 0<h<h_0,\qquad 2h<\log 2,\qquad h|\tau|<\pi,\qquad
+ h(D+1)\le c/2 .
+\]
+Thus even \(\delta=h\) works for the cost subdivision.
+The sharp profile of \eqref{eq:trial} has here the constant base
+and the two coefficients
+\[
+ B_L=4d\sqrt d\,L/D_L,\qquad
+ \beta_{m1,\tau}=\sqrt d\,(L/D_L)e^{-i\varphi},\qquad
+ \beta_{m1,-\tau}=\overline{\beta_{m1,\tau}} .
+\]
+These are uniformly bounded by \eqref{eq:DL}. Proposition
+\ref{prop:cost} proves regularity and the cost bound for every \(L\ge1\).
+
+Let \(P=P_{L,\tau,m}\). Character orthogonality and the shift
+\(y=t-L/2\) give
+\[
+ \widehat{a_m^P}(\tau)=\frac{2\sqrt d}{D_L}e^{-i\varphi}
+ \int_{-L/2}^{L/2}\cos(\tau y)e^{-i\tau y}\dd y
+ =\sqrt d\,e^{-i\varphi}.
+\]
+The odd part integrates to zero and the real integral is \(D_L/2\).
+The two signed observations in Theorem~\ref{thm:lower} thus contribute
+exactly \(2r_m(\tau)d/(2d)=r_m(\tau)\). For the upper bound,
+\eqref{eq:upper}, \eqref{eq:total} and \eqref{eq:self} give
+\[
+ E(P,t_0)\le r_m(\tau)(L/D_L)^2+C_1/L .
+\]
+Since \(|L-D_L|\le1/|\tau|\), we have
+\[
+ \left|(L/D_L)^2-1\right|
+ \le\frac{3}{(1-1/\pi)^2|\tau|L}.
+\]
+This proves \eqref{eq:wavebound} with a constant independent of
+\(t_0\), including when \(r_m(\tau)=0\).
+\end{proof}
+
+The signed pair in this argument collapses to a single observation at
+zero. For \(m=1\) its weight is \(1/4\), which cancels the factor
+four in the squared norm from \eqref{eq:adapted}. This recovers the
+central normalization without taking a limit in the frequency.
+
+\begin{thebibliography}{ATG}
+
+\bibitem[Fol]{Fol}
+G.~B. Folland, \emph{A Course in Abstract Harmonic Analysis},
+2nd ed., CRC Press, Boca Raton, FL, 2016.
+
+\bibitem[IK]{IK}
+H. Iwaniec and E. Kowalski,
+\href{https://doi.org/10.1090/coll/053}{\emph{Analytic Number Theory}},
+Amer. Math. Soc. Colloq. Publ. \textbf{53},
+American Mathematical Society, Providence, RI, 2004.
+
+\bibitem[NT]{NT}
+J. Newton and J.~A. Thorne,
+\href{https://doi.org/10.1007/s10240-021-00126-4}{Symmetric power functoriality for holomorphic modular forms, II},
+\emph{Publ. Math. Inst. Hautes \'{E}tudes Sci.} \textbf{134} (2021), 117--152.
+
+\bibitem[ATG]{ATG}
+OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}},
+OpenAI Math Release, preprint version of December 11, 2026.
+
+\bibitem[BSD]{BSD}
+OpenAI, \href{https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf}{\emph{On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over \(\Q\)}},
+OpenAI Math Release, preprint, December 19, 2026.
+
+\bibitem[RH]{RH}
+OpenAI, \href{https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex}{\emph{The Riemann hypothesis for elliptic curves over \(\Q\) and their symmetric powers}},
+OpenAI Math Release, preprint, December 19, 2026.
+Line references use the 47,907-line source file \texttt{build/main.tex}.
+
+\bibitem[PW]{PW}
+F. Peter and H. Weyl,
+\href{https://doi.org/10.1007/BF01447892}{Die Vollst\"andigkeit der primitiven Darstellungen einer geschlossenen kontinuierlichen Gruppe},
+\emph{Math. Ann.} \textbf{97} (1927), 737--755.
+
+\end{thebibliography}
+\end{document}

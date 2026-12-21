@@ -1,0 +1,15 @@
+# LaTeX intermediates
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/main.pdf
+
+# Lean build cache
+lean/.lake/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

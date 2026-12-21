@@ -1,0 +1,52 @@
+name: Verify Lean 4 & Build Paper PDF
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lean-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan & Lean 4
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Lean 4 package
+        working-directory: lean
+        run: |
+          lake clean
+          lake build
+
+      - name: Audit axioms & scan for forbidden keywords
+        working-directory: lean
+        run: |
+          lake env lean SpectralSIT/Audit.lean
+          if grep -rnE '\b(sorry|admit)\b|^\s*axiom\b' SpectralSIT SpectralSIT.lean; then
+            echo "Forbidden keyword found!"
+            exit 1
+          fi
+
+  build-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Tectonic
+        uses: wtfjoke/setup-tectonic@v3
+
+      - name: Compile LaTeX paper
+        working-directory: paper
+        run: |
+          tectonic main.tex
+          test -f main.pdf
+
+      - name: Upload compiled PDF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper-pdf
+          path: paper/main.pdf
