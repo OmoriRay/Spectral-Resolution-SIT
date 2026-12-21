@@ -2,7 +2,8 @@
   "title": "Spectral Resolution and a Variational Principle for Synthetic Arithmetic Intersection Energy",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "We establish an infinite-series Peter-Weyl spectral lower bound, an exact spectral variational principle, and an explicit oscillatory-wave noncentral zero multiplicity formula for synthetic arithmetic intersection energy of non-CM elliptic curves over Q, conditional on the December 19, 2026 OpenAI Riemann hypothesis manuscript. Includes a self-contained, zero-sorry Lean 4 formalization of the abstract algebraic and variational architecture.",
+  "version": "2.0.0",
+  "description": "v2.0.0: Establishes an infinite-series Peter-Weyl spectral lower bound, an exact spectral variational principle, strict energy gap and non-attainment on bounded support (via two independent sampling proofs), sharp O(L^-2) vs super-polynomial O(L^-N) spectral error separation, and a uniform dual-phase continuous frequency scan recovering zero counting and second-order multiplicity measures for synthetic arithmetic intersection energy of non-CM elliptic curves over Q, conditional on the December 19, 2026 OpenAI Riemann hypothesis manuscript. Includes a self-contained, zero-sorry Lean 4 formalization of 56 audited theorems.",
   "creators": [
     { "name": "OpenAI" },
     { "name": "Gemini" },
@@ -14,6 +15,8 @@
     "elliptic curves",
     "symmetric power L-functions",
     "spectral variational principle",
+    "Beurling sampling",
+    "dual-phase scan",
     "Lean 4"
   ],
   "license": "CC-BY-4.0"

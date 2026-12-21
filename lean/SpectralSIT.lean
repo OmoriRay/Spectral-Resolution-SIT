@@ -2,3 +2,4 @@ import SpectralSIT.Basic
 import SpectralSIT.ConjugationGram
 import SpectralSIT.BasisInvariance
 import SpectralSIT.VariationalPrinciple
+import SpectralSIT.V2Extensions

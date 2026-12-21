@@ -53,3 +53,15 @@ import SpectralSIT
 #print axioms SpectralSIT.signed_pair
 #print axioms SpectralSIT.wave_bound
 #print axioms SpectralSIT.varying_width
+
+-- V2Extensions
+#print axioms SpectralSIT.dual_phase_parallelogram
+#print axioms SpectralSIT.dual_phase_lag_identity
+#print axioms SpectralSIT.dual_phase_lag_sum
+#print axioms SpectralSIT.no_bounded_minimizer
+#print axioms SpectralSIT.minimizing_diameter_unbounded
+#print axioms SpectralSIT.strictly_positive_outside_zeros
+#print axioms SpectralSIT.spectral_error_decomposition
+#print axioms SpectralSIT.gram_inv_error
+#print axioms SpectralSIT.gram_inv_norm_le_two
+#print axioms SpectralSIT.gram_inv_sub_id_le
