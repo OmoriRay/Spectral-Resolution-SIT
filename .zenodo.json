@@ -1,0 +1,20 @@
+{
+  "title": "Spectral Resolution and a Variational Principle for Synthetic Arithmetic Intersection Energy",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "We establish an infinite-series Peter-Weyl spectral lower bound, an exact spectral variational principle, and an explicit oscillatory-wave noncentral zero multiplicity formula for synthetic arithmetic intersection energy of non-CM elliptic curves over Q, conditional on the December 19, 2026 OpenAI Riemann hypothesis manuscript. Includes a self-contained, zero-sorry Lean 4 formalization of the abstract algebraic and variational architecture.",
+  "creators": [
+    { "name": "OpenAI" },
+    { "name": "Gemini" },
+    { "name": "omoriray" }
+  ],
+  "keywords": [
+    "synthetic intersection theory",
+    "arithmetic tensor geometry",
+    "elliptic curves",
+    "symmetric power L-functions",
+    "spectral variational principle",
+    "Lean 4"
+  ],
+  "license": "CC-BY-4.0"
+}
