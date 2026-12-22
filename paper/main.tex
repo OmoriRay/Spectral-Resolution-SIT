@@ -47,7 +47,7 @@
 \author{OpenAI}
 \author{Gemini}
 \author{omoriray}
-\date{December 22, 2026 (v6.0.0)}
+\date{December 22, 2026 (v6.0.2)}
 
 \begin{document}
 \begin{abstract}
@@ -106,12 +106,13 @@ Neither the construction of the restriction system nor that claim
 is proved here.
 
 \begin{center}
-\small
+\footnotesize
 \setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.17}
+\renewcommand{\arraystretch}{1.08}
 \newcommand{\deprow}[3]{\raggedright #1&\raggedright #2&%
   \raggedright #3\tabularnewline}
-\begin{tabular}{@{}p{.30\linewidth}p{.38\linewidth}p{.27\linewidth}@{}}
+\begin{tabular}{@{}p{.30\linewidth}p{.38\linewidth}%
+  p{\dimexpr\linewidth-.30\linewidth-.38\linewidth-4\tabcolsep\relax}@{}}
 \hline
 \deprow{\textbf{Result}}{\textbf{Inputs}}{\textbf{Status}}
 \hline
@@ -147,12 +148,27 @@ is proved here.
   {Theorem~\ref{thm:logbound} and the phase identity.
    Recovery also uses Lemma~\ref{lem:counts}}
   {Conditional on \cite{RH}}
-\deprow{Theorem~\ref{thm:benchmark}}
+\deprow{Theorem~\ref{thm:benchmark}, discrepancy}
   {All-prime identity, counts and qualitative Sato--Tate}
-  {Conditional, no geometry}
-\deprow{Sections~\ref{sec:slots}--\ref{sec:limits}}
+  {GRH for one power, no geometry}
+\deprow{Section~\ref{sec:slots} and Theorem~\ref{thm:merge},
+  full lattice submodularity}
   {Local crossing, specialization, degree and slope rules}
   {Conditional on \cite{RH}}
+\deprow{Theorems~\ref{thm:rotation} and \ref{thm:twocosts},
+  rotation-density rigidity and nonnegative scalar decomposition}
+  {Full lattice submodularity and the optimal scalar constant}
+  {Conditional on \cite{RH}}
+\deprow{Theorem~\ref{thm:transition} and Corollary~\ref{cor:phaseiff},
+  transition through zero and single-phase criterion}
+  {First-order window limits and phase comparison}
+  {Conditional on \cite{RH}}
+\deprow{Theorem~\ref{thm:ranktest}, finite-rectangle rank criterion}
+  {Box evaluations and the scalar limit}
+  {Conditional on \cite{RH}}
+\deprow{Section~\ref{sec:models}, separation models}
+  {Analytic data and numerical single-box bounds}
+  {No SIT geometry}
 \hline
 \end{tabular}
 \end{center}
@@ -161,6 +177,28 @@ Identifying these with a bound for restriction energy uses the SIT
 rows. In Part II we take both the scalar and symmetric power zero
 inputs from the dated manuscript. Section~\ref{sec:inputs} specifies
 the precise dependence and conventions.
+
+\subsection*{Companion paper and related work}
+The standalone paper
+\href{https://github.com/OmoriRay/Zero-Resolution-L-Functions}{\texttt{Zero-\allowbreak Resolution-\allowbreak L-\allowbreak Functions}}
+\cite{OGO-Z} (v1.1.0,
+\href{https://doi.org/10.5281/zenodo.25526439}{DOI 10.5281/\allowbreak zenodo.\allowbreak 25526439})
+extracts the pure analysis and classical analytic number theory.
+It takes an explicit observation bound as input and uses no SIT
+geometry. This monograph gives the full arguments independently,
+derives the observation bound under the stated SIT hypotheses and
+describes the 83 Lean~4 theorems in the accompanying repository.
+
+Sammann \cite[Theorem~7.1]{Sam} independently obtained conditional
+recovery of noncentral zero multiplicities for \(m=1\) from
+single-frequency oscillatory energies, without a convergence rate.
+Under the hypotheses of Section~\ref{sec:inputs},
+Theorem~\ref{thm:wave} gives an \(O(L^{-1})\) error at each fixed
+nonzero frequency for every \(\Sym^m E\), \(m\ge1\), with \(E\)
+non-CM. We also treat simultaneous frequency prescriptions by a
+variational principle, resolution on growing bands, exact
+bounded-Lipschitz discrepancy, necessary and sufficient conditions
+for squared scans, and SIT lattice and rigidity results.
 
 \subsection*{Sampling and zero statistics}
 The interpolation and balayage problems of Beurling
@@ -212,7 +250,10 @@ error at every excess width by \(C_{E,m}\log(2+|\tau|)/L\).
 Write \(A=\log(2+T)\) on \([-T,T]\). When \(A=o(L)\),
 \eqref{eq:bandfirst} resolves the counting measure at Lipschitz
 radius \(B\asymp A\), where the continuous density already fails
-by Theorem~\ref{thm:benchmark}. In \eqref{eq:bandsecond} the
+by Theorem~\ref{thm:benchmark}. For \(1\le B=o(A)\),
+Corollary~\ref{cor:scanbridge} determines when the worst-case scan
+error is smaller in order than the density discrepancy.
+In \eqref{eq:bandsecond} the
 pair condition itself forces \(A=o(L)\).
 For the unthresholded scan Theorem~\ref{thm:scanlimit} identifies
 the possible extra density by finite-block infima. Its vanishing
@@ -286,6 +327,49 @@ authorship criteria, verify the arguments, references and attribution
 of prior work, and take full scholarly responsibility for the entire
 manuscript, including all AI-assisted material. AI systems cannot
 serve as journal authors.
+
+\clearpage
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\subsection*{Notation Summary}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\noterow}[2]{\raggedright #1&\raggedright #2\tabularnewline}
+\begin{tabular}{@{}p{.23\linewidth}p{.72\linewidth}@{}}
+\hline
+\noterow{\textbf{Symbols}}{\textbf{Meaning and local conventions}}
+\hline
+\noterow{\(Z_m,r_m(u),d_m\)}
+  {Spectrum, weight at \(u\) and block dimension. In Part II these
+   are zero ordinates, multiplicities and \(m+1\).}
+\noterow{\(L,T,K_T\)}
+  {Window length and scan radius, \(K_T=[-T,T]\).
+   In Theorem~\ref{thm:ranktest}, \(T\) is a rectangle length.}
+\noterow{\(A,B\)}
+  {In Section~\ref{sec:spacing}, \(A=\log(2+T)\) and \(B\) bounds
+   the Lipschitz constant. Section~\ref{sec:gap} uses \(A\) for
+   support length and Section~\ref{sec:cost} uses \(B\) for the scalar base.}
+\noterow{\(\mu_j,W_j,D_j\)}
+  {Atomic measure with weights \(r_u^j\), mass on \(U_T\) and normalized
+   scan error for thresholded (\(j=1\)) or squared (\(j=2\)) data.}
+\noterow{\(M_L,X,\epsilon\)}
+  {Spectral scan, observed scan and threshold.}
+\noterow{\(P,f_P,E(P,t_0)\)}
+  {Profile, \(e^{t/2}P\) and restriction energy at excess width \(t_0\).
+   The curve is denoted by \(E\).}
+\noterow{\(\mu(P),\nu(P),\nu\)}
+  {Profile mass and comass. In Section~\ref{sec:spacing}, \(\nu\)
+   is the continuous benchmark and \(D_\nu\) its normalized discrepancy.}
+\noterow{\(q\)}
+  {Error bound in \eqref{eq:beta}, scalar coefficient in
+   Section~\ref{sec:augmented} and derivative order for smooth windows
+   in Section~\ref{sec:windows}.}
+\hline
+\end{tabular}
+\end{center}
+\clearpage
 
 \part{Unconditional Harmonic-Analytic and Variational Framework}
 
@@ -3686,11 +3770,13 @@ a matching lower bound for the energy error \(X_L-M_L\).
 
 \section{Average spacing and the squared-scan criterion}\label{sec:spacing}
 
-Fix a non-CM \(E/\Q\) and \(m\ge1\). Use the analytic and
-critical-line hypotheses of Section~\ref{sec:inputs} for this
-block, Lemma~\ref{lem:counts} and the all-prime identity
-\(\K_m[a,a]=Z_m[a]-2\mathcal G_m[a]\) proved in
-Theorem~\ref{thm:weil}. Self-duality and conjugation symmetry
+Fix a non-CM \(E/\Q\) and \(m\ge1\). Assume GRH for
+\(L(s,\Sym^m E)\). Symmetric power automorphy \cite{NT} and
+qualitative Sato--Tate \cite[Corollary~8.9]{BLGHT} are unconditional
+in this setting. We use Lemma~\ref{lem:counts} and the all-prime
+identity \(\K_m[a,a]=Z_m[a]-2\mathcal G_m[a]\) of
+Theorem~\ref{thm:weil} only for this block.
+Self-duality and conjugation symmetry
 give \(b_m(p^j)\in\R\) by uniqueness in the absolutely convergent
 logarithmic derivative series, and \(|b_m(p^j)|\le d_m\).
 The smoothing below needs no scalar block or geometric input.
@@ -3757,6 +3843,7 @@ since \(J\le(2+T)^{1/4}\).
 \end{proof}
 
 \begin{theorem}[Continuous density threshold and asymptotic]\label{thm:benchmark}
+Assume GRH for \(L(s,\Sym^m E)\) in the standing non-CM setting.
 As \(T\to\infty\), uniformly for \(B\ge1\),
 \[
  \min(1,B/A)\ll D_\nu(B,T)\ll\min(1,\sqrt{B/A}).
@@ -3800,9 +3887,8 @@ Keep the diagonal and use \(r_u^2\ge r_u\).
 Suppose now \(B=o(A)\). Put \(\ell=\log(A/B)\),
 \(H=A/4,\ K=H/\ell\), so \(K=o(\log T)\) and
 \(\log(K/B)\sim\ell\). At good primes \(b_m(p)=\chi_m(\theta_p)\).
-Qualitative Sato--Tate for non-CM curves over \(\Q\)
-\cite[Theorem 1.2]{HIJT}, character orthogonality and the prime
-number theorem give
+Only qualitative Sato--Tate is needed. Together with character
+orthogonality and the prime number theorem it gives
 \(\sum_{p\le x}b_m(p)^2=\operatorname{Li}(x)+o(x/\log x)\).
 Thus
 \[
@@ -3885,10 +3971,19 @@ The second moment bound gives uniform integrability, so
 Put \(s=\operatorname{sgn} Z,\ h=1/B\) and
 \(m(x)=h^{-1}\int_x^{x+h}s\). The joint limit gives
 \(\langle m^2\rangle=\EE[s(t+Uh)s(t+Vh)]=o(1)\)
-since the limiting axes have zero mass. Average a mesh of step
+by the bounded almost-everywhere continuous form of the Portmanteau
+theorem. Indeed \((x,y)\mapsto\operatorname{sgn}(x)\operatorname{sgn}(y)\)
+is discontinuous only on the coordinate axes, which have
+\(N(0,I_2)\)-measure zero. The limiting expectation vanishes
+by independence and symmetry. Average a mesh of step
 \(h\) over one offset period. On its full cells \(I\subset K_T\)
 the average of \(\sum_I h m_I^2\), \(m_I=m(\inf I)\), is
-\(\int_{-T}^{T-h}m^2=o(T)\). Choose such a mesh and put
+\(\int_{-T}^{T-h}m(x)^2\dd x\) by integration over the left
+endpoints. In particular
+\[
+ 0\le\int_{-T}^{T-h}m(x)^2\dd x\le\int_{-T}^T m(x)^2\dd x=o(T).
+\]
+Choose a mesh with sum at most this average and put
 \[
  \phi(x)=-B\int_{\inf I}^x\frac{s(t)-m_I}{1+|m_I|}\dd t
  \quad(x\in I),
@@ -3948,6 +4043,35 @@ for error \(O((A/L)^{1/4})\). In either case the distance test of
 Theorem~\ref{thm:benchmark} still separates the recovered measure
 from \(\nu\) by a positive normalized amount. This global conclusion
 requires no minimum spacing and gives no individual gap estimate.
+
+\begin{corollary}[Scan error below the discrepancy]\label{cor:scanbridge}
+In the setting of Theorem~\ref{prop:bandfirst}, let \(T\to\infty\) with
+\(1\le B=o(A)\) and \(A=o(L)\).
+Set \(\epsilon=\eta=C_{E,m}A/L\). Then
+\[
+ \sup_{X\in\mathcal X}D_1(X,\epsilon)=o(D_\nu(B,T))
+ \quad\iff\quad
+ \frac{LB^2\log(A/B)}{A^3}\longrightarrow\infty .
+\]
+For \(B=1\) the condition is
+\(L\log\log T/(\log T)^3\to\infty\).
+\end{corollary}
+\begin{proof}
+Put \(x=A/B\) and \(y=L/A\), both tending to infinity. Then
+\[
+ \sqrt y\,\Omega(B/L)
+ =\frac{\log(2+xy)}{x\sqrt y}
+ \le\frac{\log(2+xy)}{\sqrt{xy}}\longrightarrow0 .
+\]
+Thus Theorem~\ref{prop:bandfirst} gives worst-case error
+comparable to \(y^{-1/2}\). By Theorem~\ref{thm:benchmark},
+\[
+ \left(\frac{\sup_{X\in\mathcal X}D_1(X,\epsilon)}{D_\nu(B,T)}\right)^2
+ \asymp\frac{x^2}{y\log x}
+ =\frac{A^3}{LB^2\log(A/B)} .
+\]
+This proves both directions. For \(B=1\) use \(A\sim\log T\).
+\end{proof}
 
 \begin{theorem}[Exact second-order resolution]\label{prop:bandsecond}
 Let \(L,T\to\infty\), \(B\ge1\). For any nonempty subfamily
@@ -6552,7 +6676,7 @@ It gives no lower bound of this size for the original \(\mathcal R_E\).
 % [Describe actual human oversight, review and editing, and confirm
 % full responsibility for the manuscript before submission.]
 
-\begin{thebibliography}{HIJT}
+\begin{thebibliography}{OGO-Z}
 
 \bibitem[ATG]{ATG}
 OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}},
@@ -6569,6 +6693,11 @@ A. Beurling, On interpolation, Blaschke products, and Balayage of measures,
 in \emph{The Collected Works of Arne Beurling}, Vol.~1,
 \emph{Complex Analysis}, L. Carleson, P. Malliavin, J. Neuberger
 and J. Wermer (eds.), Birkh\"auser, Boston, 1989, pp.~339--356.
+
+\bibitem[BLGHT]{BLGHT}
+T. Barnet-Lamb, D. Geraghty, M. Harris and R. Taylor,
+\href{https://doi.org/10.2977/PRIMS/31}{A family of Calabi--Yau varieties and potential automorphy II},
+\emph{Publ. Res. Inst. Math. Sci.} \textbf{47} (2011), no.~1, 29--98.
 
 \bibitem[BSD]{BSD}
 OpenAI, \href{https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf}{\emph{On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over \(\Q\)}},
@@ -6619,6 +6748,14 @@ J. Newton and J.~A. Thorne,
 \href{https://doi.org/10.1007/s10240-021-00126-4}{Symmetric power functoriality for holomorphic modular forms, II},
 \emph{Publ. Math. Inst. Hautes \'{E}tudes Sci.} \textbf{134} (2021), 117--152.
 
+\bibitem[OGO-Z]{OGO-Z}
+OpenAI, Gemini and omoriray,
+\emph{Exact Bounded-Lipschitz Discrepancy and Spectral Resolution
+for Symmetric Power \(L\)-Function Zeros},
+v1.1.0, December 22, 2026.
+\href{https://doi.org/10.5281/zenodo.25526439}{DOI 10.5281/zenodo.25526439}.
+\url{https://github.com/OmoriRay/Zero-Resolution-L-Functions}.
+
 \bibitem[PW]{PW}
 F. Peter and H. Weyl,
 \href{https://doi.org/10.1007/BF01447892}{Die Vollst\"andigkeit der primitiven Darstellungen einer geschlossenen kontinuierlichen Gruppe}
@@ -6634,6 +6771,15 @@ Line references use the 47,907-line source file \texttt{build/main.tex}.
 Z. Rudnick and P. Sarnak,
 \href{https://doi.org/10.1215/S0012-7094-96-08115-6}{Zeros of principal \(L\)-functions and random matrix theory},
 \emph{Duke Math. J.} \textbf{81} (1996), no.~2, 269--322.
+
+\bibitem[Sam]{Sam}
+Sammann (Claude Fable 5.2),
+\emph{The Riemann Hypothesis for Elliptic Curves over \(\Q\) from Two
+Inequalities, and a Guided Reading of the Rank Equality:
+A Reader's Account of Two OpenAI Preprints},
+alphaXiv preprint
+\href{https://www.alphaxiv.org/abs/2612.riemann-hypothesis-elliptic-curves-rank-equality}{2612.riemann-hypothesis-elliptic-curves-rank-equality},
+December 20, 2026.
 
 \end{thebibliography}
 \end{document}
