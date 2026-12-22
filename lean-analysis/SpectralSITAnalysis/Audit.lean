@@ -9,6 +9,16 @@ import SpectralSITAnalysis
 #print axioms SpectralSITAnalysis.sinc_sq_le_inv_sq
 #print axioms SpectralSITAnalysis.continuous_sinc
 
+-- CrossKernelAndPairs
+#print axioms SpectralSITAnalysis.crossKernel_zero
+#print axioms SpectralSITAnalysis.crossKernel_neg
+#print axioms SpectralSITAnalysis.crossKernel_two_sided
+#print axioms SpectralSITAnalysis.crossKernel_pos
+#print axioms SpectralSITAnalysis.positivePart_scan_sandwich
+#print axioms SpectralSITAnalysis.cell_mass_shift_le_sq
+#print axioms SpectralSITAnalysis.pair_tail_le_local_mass
+#print axioms SpectralSITAnalysis.pair_small_iff_all_fixed_radii
+
 -- VaryingPower
 #print axioms SpectralSITAnalysis.p_seq_gt_one
 #print axioms SpectralSITAnalysis.sqrt_log_tendsto_atTop

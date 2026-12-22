@@ -4,7 +4,9 @@ This Lean 4 library formalizes real-analysis results for spectral windows using 
 It covers phase cancellation, sinc bounds, decay with a varying exponent, and energy
 bounds for continuous windows. The Fourier estimate also handles complex amplitudes.
 
-Import `SpectralSITAnalysis` to use all 17 theorems. Their names below omit the
+In v4.0.0 these 25 Mathlib4 results and the 56 zero-dependency abstract results
+in `../lean` give 81 audited Lean 4 theorems. Import `SpectralSITAnalysis`
+to use all 25 analysis theorems. Their names below omit the
 `SpectralSITAnalysis.` namespace prefix.
 
 ## DualPhaseSinc
@@ -21,6 +23,28 @@ The two phases combine into a function of the lag alone. The sinc convention is
 | `sinc_sq_le_one` | The squared sinc is at most one. |
 | `sinc_sq_le_inv_sq` | For nonzero `x`, the squared sinc is at most `1 / x^2`. |
 | `continuous_sinc` | The sinc function is continuous on the real line. |
+
+## CrossKernelAndPairs
+
+The eight v4.0.0 results concern the explicit cross-kernel, a threshold
+inequality and finite weighted pairs. The kernel and the weight are both
+defined as one at zero. Distinct ordinates form a finite set, and each
+multiplicity is carried by its weight. Off-diagonal pairs are ordered.
+
+| Theorem | Result |
+| --- | --- |
+| `crossKernel_zero` | The value at zero is one. |
+| `crossKernel_neg` | The cross-kernel is even. |
+| `crossKernel_two_sided` | The kernel is between 4/5 and 9 times the pair weight, which equals one for `abs z <= 1` and `1/z^2` otherwise. |
+| `crossKernel_pos` | The kernel is strictly positive on the real line. |
+| `positivePart_scan_sandwich` | Bounds the positive-part threshold error for a nonnegative peak sum, tail, observation error bound and threshold. |
+| `cell_mass_shift_le_sq` | The sum of products with an integer translate is at most the sum of squares for a sequence supported on a finite set of cells. |
+| `pair_tail_le_local_mass` | For nonnegative weights, positive scale and radius at least one, the weighted sum lies between local mass divided by radius squared and local mass plus 6 times the sum of diagonal and local mass divided by radius squared. |
+| `pair_small_iff_all_fixed_radii` | For sequences with positive scales and eventually positive square mass, normalized weighted pairs vanish exactly when normalized local pairs vanish at every fixed radius at least one. |
+
+Smaller fixed radii follow by monotonicity. The Fourier overlap calculation,
+the full scan converse, arithmetic estimates and SIT energy arguments remain
+paper proofs.
 
 ## VaryingPower
 
@@ -60,4 +84,4 @@ lake env lean SpectralSITAnalysis/Audit.lean
 ```
 
 The audit imports the library and runs `#print axioms` for each theorem.
-Expect 17 reports, each listing only `propext`, `Classical.choice`, and `Quot.sound`.
+Expect 25 reports, each listing only `propext`, `Classical.choice`, and `Quot.sound`.
