@@ -1,10 +1,10 @@
 # Spectral Resolution and a Variational Principle for Synthetic Arithmetic Intersection Energy
 
-[![Paper PDF](https://img.shields.io/badge/paper-PDF%20v3.0.0-blue)](paper/paper.pdf)
+[![Paper PDF](https://img.shields.io/badge/paper-PDF%20v3.1.0-blue)](paper/paper.pdf)
 [![Lean 4 Abstract](https://img.shields.io/badge/Lean%204%20(Abstract)-56%20theorems-blueviolet)](lean/)
 [![Lean 4 Mathlib4](https://img.shields.io/badge/Lean%204%20(Mathlib4%20ℝ)-17%20theorems-brightgreen)](lean-analysis/)
 
-This repository contains the **v3.0.0** mathematical preprint and a **two-tier Lean 4 formalization** (56 zero-dependency abstract theorems + 17 Mathlib4 real-analysis theorems over $\mathbb{R}$ and $\mathbb{C}$, **73 audited theorems in total**) extending the **synthetic intersection theory (SIT)** framework introduced in the December 19, 2026 OpenAI preprint *The Riemann hypothesis for elliptic curves over $\mathbb{Q}$ and their symmetric powers*.
+This repository contains the **v3.1.0** mathematical preprint and a **two-tier Lean 4 formalization** (56 zero-dependency abstract theorems + 17 Mathlib4 real-analysis theorems over $\mathbb{R}$ and $\mathbb{C}$, **73 audited theorems in total**) extending the **synthetic intersection theory (SIT)** framework introduced in the December 19, 2026 OpenAI preprint *The Riemann hypothesis for elliptic curves over $\mathbb{Q}$ and their symmetric powers*.
 
 > **Two-Part Unconditionality & Dependency Notice.**
 > - **Part I** of `paper/paper.pdf` is **100% UNCONDITIONAL** (zero dependency on the December 19, 2026 OpenAI RH manuscript; only standard harmonic analysis, Beurling sampling, and elementary calculus).
@@ -13,7 +13,7 @@ This repository contains the **v3.0.0** mathematical preprint and a **two-tier L
 
 ---
 
-## Main Results (`paper/paper.pdf` — v3.0.0, 3,551 lines)
+## Main Results (`paper/paper.pdf` — v3.1.0, 4,078 lines)
 
 ### Part I: Unconditional Harmonic-Analytic & Variational Framework
 Formulated for any discrete symmetric spectrum $(Z, r)$ and any nonnegative energy functional satisfying explicit spectral-lower-bound / scan-upper-bound axioms:
@@ -25,7 +25,8 @@ Formulated for any discrete symmetric spectrum $(Z, r)$ and any nonnegative ener
 Instantiated for any non-CM elliptic curve $E/\mathbb{Q}$ and all symmetric powers $\operatorname{Sym}^m E$ ($m \ge 1$):
 4. **Infinite-Series Peter–Weyl Spectral Lower Bound & Exact Spectral Variational Principle** (uniformly in $t_0 > 0$, with exact finite-constraint realization).
 5. **Single-Phase & Uniform Dual-Phase Scan across $\tau = 0$**, recovering noncentral zero multiplicities $r_m(\tau)$ and zero-counting / second-order multiplicity measures.
-6. **Full-Spectrum Weil Comparison & Partition Barrier (B2):** Explicit $1/L$ first-order coefficients (with strictly positive scalar base coefficient $-g_0(0) > 0$), strengthened $O(\log(2+V)/L)$ bound, two-sided logarithmic law for short-band costs, $\Omega(1/L)$ barrier for all admissible geometric upper bounds $U_{\mathcal{J}}(P_L) - D(P_L)$ (clearly distinguished from true energy $E(P_L, s) - D(P_L)$), and the exact geometric criterion for unthresholded first-order recovery.
+6. **Full-Spectrum Weil Comparison, Partition Barrier (B2) & Growing-Band Uniform Scan (Corollary G):** Explicit $1/L$ first-order coefficients (with strictly positive scalar base coefficient $-g_0(0) > 0$), strengthened $O(\log(2+V)/L)$ bound, two-sided logarithmic law for short-band costs, $\Omega(1/L)$ barrier for all admissible geometric upper bounds $U_{\mathcal{J}}(P_L) - D(P_L)$ (clearly distinguished from true energy $E(P_L, s) - D(P_L)$), exact geometric criterion for unthresholded first-order recovery, and the **sub-exponential growing-band uniform dual-phase scan** $0 \le S_{L,m}(\tau; s) - M_{L,m}(\tau) \ll_{E,m} \frac{\log(2+|\tau|)}{L}$ for all $L \ge 1, \tau \in \mathbb{R}, s > 0$ (uniform convergence on $|\tau| \le T_L$ whenever $\log(2+T_L) = o(L)$, e.g. $T_L = e^{\sqrt{L}}$).
+7. **Journal-Ready Transparency (`Methodology and AI Assistance Disclosure`):** Includes a dedicated disclosure subsection aligned with the December 2026 London Mathematical Society (TLMS) AI publication policy, plus a separate human-authorship submission template `paper/tlms-submission.tex`.
 
 ---
 
@@ -34,7 +35,8 @@ Instantiated for any non-CM elliptic curve $E/\mathbb{Q}$ and all symmetric powe
 ```text
 Spectral-Resolution-SIT/
 ├── paper/
-│   ├── main.tex              # Full amsart LaTeX source (v3.0.0, 3,551 lines, Part I + Part II)
+│   ├── main.tex              # Full amsart LaTeX source (v3.1.0, 4,078 lines, public edition)
+│   ├── tlms-submission.tex   # Journal submission template (human-author placeholder + LMS/Elsevier AI disclosure)
 │   └── paper.pdf             # Compiled PDF
 ├── lean/                     # Tier 1: Zero-dependency Lean 4.37.1 abstract architecture (56 theorems)
 │   ├── SpectralSIT/
@@ -93,7 +95,7 @@ tectonic main.tex
   title        = {Spectral Resolution and a Variational Principle for Synthetic Arithmetic Intersection Energy},
   year         = {2026},
   month        = dec,
-  version      = {3.0.0},
+  version      = {3.1.0},
   howpublished = {\url{https://github.com/OmoriRay/Spectral-Resolution-SIT}}
 }
 ```

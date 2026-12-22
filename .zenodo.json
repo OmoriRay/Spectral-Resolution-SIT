@@ -2,8 +2,8 @@
   "title": "Spectral Resolution and a Variational Principle for Synthetic Arithmetic Intersection Energy",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "3.0.0",
-  "description": "v3.0.0: Separates the theory into Part I (100% unconditional harmonic-analytic and variational framework: dual sampling proofs of bounded-support energy gap and non-attainment, sharp O(L^-2) vs smooth O(L^-N) error separation, and abstract dual-phase zero measure recovery including threshold-free varying-power recovery) and Part II (arithmetic instantiation in synthetic intersection theory for non-CM elliptic curves over Q, full-spectrum Weil comparison with explicit 1/L coefficients, two-sided logarithmic short-band law, and an Omega(1/L) barrier for admissible geometric upper bounds). Includes a two-tier zero-sorry Lean 4 formalization: 56 zero-dependency abstract theorems plus 17 Mathlib4 real-analysis theorems over R and C (73 audited theorems total).",
+  "version": "3.1.0",
+  "description": "v3.1.0: Adds the growing-band uniform dual-phase scan corollary (0 <= S_{L,m}(tau; s) - M_{L,m}(tau) << log(2+|tau|)/L for all L >= 1, tau in R, s > 0, giving uniform convergence on |tau| <= T_L whenever log(2+T_L)=o(L), e.g. T_L=exp(sqrt(L))), a formal Methodology and AI Assistance Disclosure aligned with the Dec 2026 LMS/TLMS policy, a clean human-author submission template (paper/tlms-submission.tex), and full typography polish, alongside Part I (100% unconditional framework), Part II (SIT instantiation & B2 Weil comparison/barrier), and 73 audited zero-sorry Lean 4 + Mathlib4 theorems.",
   "creators": [
     { "name": "OpenAI" },
     { "name": "Gemini" },
