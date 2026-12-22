@@ -2,8 +2,8 @@
   "title": "Spectral Resolution and a Variational Principle for Synthetic Arithmetic Intersection Energy",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "2.0.0",
-  "description": "v2.0.0: Establishes an infinite-series Peter-Weyl spectral lower bound, an exact spectral variational principle, strict energy gap and non-attainment on bounded support (via two independent sampling proofs), sharp O(L^-2) vs super-polynomial O(L^-N) spectral error separation, and a uniform dual-phase continuous frequency scan recovering zero counting and second-order multiplicity measures for synthetic arithmetic intersection energy of non-CM elliptic curves over Q, conditional on the December 19, 2026 OpenAI Riemann hypothesis manuscript. Includes a self-contained, zero-sorry Lean 4 formalization of 56 audited theorems.",
+  "version": "3.0.0",
+  "description": "v3.0.0: Separates the theory into Part I (100% unconditional harmonic-analytic and variational framework: dual sampling proofs of bounded-support energy gap and non-attainment, sharp O(L^-2) vs smooth O(L^-N) error separation, and abstract dual-phase zero measure recovery including threshold-free varying-power recovery) and Part II (arithmetic instantiation in synthetic intersection theory for non-CM elliptic curves over Q, full-spectrum Weil comparison with explicit 1/L coefficients, two-sided logarithmic short-band law, and an Omega(1/L) barrier for admissible geometric upper bounds). Includes a two-tier zero-sorry Lean 4 formalization: 56 zero-dependency abstract theorems plus 17 Mathlib4 real-analysis theorems over R and C (73 audited theorems total).",
   "creators": [
     { "name": "OpenAI" },
     { "name": "Gemini" },
@@ -16,8 +16,9 @@
     "symmetric power L-functions",
     "spectral variational principle",
     "Beurling sampling",
-    "dual-phase scan",
-    "Lean 4"
+    "Weil explicit formula",
+    "Lean 4",
+    "Mathlib4"
   ],
   "license": "CC-BY-4.0"
 }

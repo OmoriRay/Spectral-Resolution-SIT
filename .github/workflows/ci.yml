@@ -1,4 +1,4 @@
-name: Verify Lean 4 & Build Paper PDF
+name: Verify Lean 4 (Abstract + Mathlib4) & Build Paper PDF
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   pull_request:
 
 jobs:
-  lean-verify:
+  lean-abstract:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -16,17 +16,42 @@ jobs:
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      - name: Build Lean 4 package
+      - name: Build zero-dependency Lean 4 package (56 theorems)
         working-directory: lean
         run: |
           lake clean
           lake build
 
-      - name: Audit axioms & scan for forbidden keywords
+      - name: Audit axioms & scan forbidden keywords
         working-directory: lean
         run: |
           lake env lean SpectralSIT/Audit.lean
           if grep -rnE '\b(sorry|admit)\b|^\s*axiom\b' SpectralSIT SpectralSIT.lean; then
+            echo "Forbidden keyword found!"
+            exit 1
+          fi
+
+  lean-mathlib4:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan & Lean 4
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib4 cache & build real-analysis package (17 theorems)
+        working-directory: lean-analysis
+        run: |
+          lake exe cache get
+          lake build
+
+      - name: Audit Mathlib4 axioms & scan forbidden keywords
+        working-directory: lean-analysis
+        run: |
+          lake env lean SpectralSITAnalysis/Audit.lean
+          if grep -rnE '\b(sorry|admit)\b|^\s*axiom\b' SpectralSITAnalysis SpectralSITAnalysis.lean; then
             echo "Forbidden keyword found!"
             exit 1
           fi
@@ -39,7 +64,7 @@ jobs:
       - name: Setup Tectonic
         uses: wtfjoke/setup-tectonic@v3
 
-      - name: Compile LaTeX paper
+      - name: Compile LaTeX paper (v3.0.0)
         working-directory: paper
         run: |
           tectonic main.tex

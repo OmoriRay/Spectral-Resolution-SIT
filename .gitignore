@@ -9,6 +9,7 @@ paper/main.pdf
 
 # Lean build cache
 lean/.lake/
+lean-analysis/.lake/
 
 # OS / Editor
 .DS_Store

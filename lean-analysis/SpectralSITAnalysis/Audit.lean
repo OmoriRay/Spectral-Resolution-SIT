@@ -1,0 +1,24 @@
+import SpectralSITAnalysis
+
+-- DualPhaseSinc
+#print axioms SpectralSITAnalysis.dual_phase_trig_lag
+#print axioms SpectralSITAnalysis.sinc_zero
+#print axioms SpectralSITAnalysis.sinc_neg
+#print axioms SpectralSITAnalysis.sinc_sq_nonneg
+#print axioms SpectralSITAnalysis.sinc_sq_le_one
+#print axioms SpectralSITAnalysis.sinc_sq_le_inv_sq
+#print axioms SpectralSITAnalysis.continuous_sinc
+
+-- VaryingPower
+#print axioms SpectralSITAnalysis.p_seq_gt_one
+#print axioms SpectralSITAnalysis.sqrt_log_tendsto_atTop
+#print axioms SpectralSITAnalysis.p_seq_tendsto_one
+#print axioms SpectralSITAnalysis.varying_power_background_tendsto_zero
+#print axioms SpectralSITAnalysis.varying_power_factor_tendsto_one
+
+-- SmoothWindowCauchySchwarz
+#print axioms SpectralSITAnalysis.integral_sq_deviation
+#print axioms SpectralSITAnalysis.interval_cauchy_schwarz_sq_of_le
+#print axioms SpectralSITAnalysis.interval_cauchy_schwarz_sq
+#print axioms SpectralSITAnalysis.smooth_window_l2_gt_one
+#print axioms SpectralSITAnalysis.bounded_support_fourier_le_l2
