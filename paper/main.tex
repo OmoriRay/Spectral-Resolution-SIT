@@ -3313,8 +3313,10 @@ On an interval \(I=(a,a+L)\), \(L\ge1\), let
  f_P=L^{-1}\ind_I H,\qquad H=B_{\mathrm{sc}}+\sum_{m,k}h_{mk}(t)Y_{mk}
 \]
 with fixed finite angular indices, \emph{constant} scalar \(B_{\mathrm{sc}}\),
-\(c\le H\le C\) for \(c>0\), \(C^1\) coefficients on \(\overline I\)
-and \(|\partial_t H|\le V\). One may multiply the entire expression
+\(c\le H\le C\) for \(c>0\), \(h_{mk}\in C^1([a,a+L])\)
+and \(|\partial_t H|\le V\). The interior derivatives must extend
+continuously to both endpoints before multiplication by \(\ind_I\).
+One may multiply the entire expression
 by a fixed \(0\ne p\in C_c^\infty((0,1))\), \(p\ge0\), evaluated
 at \((t-a)/L\). Then \(P\) is regular and
 \begin{equation}\label{eq:logbound}
@@ -3395,7 +3397,10 @@ In the second row one may retain \(B_{\mathrm{sc}}=2da_*\) if
 window. In the last row factor out \(p\) before testing the interior
 bounds. Since \(|\chi_m|\le d\), each interior factor has a fixed
 positive margin, bounded angular degree and bounded time derivative
-uniformly on \(|\tau|\le T\). Define
+uniformly on \(|\tau|\le T\). After removing the indicated common
+factor, all coefficients extend smoothly across both endpoints
+as trigonometric functions or their products with smooth windows.
+Define
 \[
  X_L(\tau;s)=\sum_{\alpha=c,s} E(P^\alpha,s),\qquad
  Y_L(\tau)=\sum_{\alpha=c,s} S(P^\alpha).
@@ -5073,8 +5078,12 @@ preserves \(\xi\), so unaveraged submodularity and sorting give
  -\Delta\xi\ge\int u(z)v(z')\dd n_g(z,z').
 \]
 
-Fix \(g_1,\ldots,g_r\) and finite Borel partitions \((E_l),(F_k)\)
-of \(X\). Build increasing regular chains from \(V\) to \(A,B\).
+Fix \(g_1,\ldots,g_r\). Take \((E_l),(F_k)\) from refining finite
+product partitions of \(X\) into time intervals times elementary
+blocks of \(\SU(2)\), generating the Borel sets modulo null sets.
+Use nested interval and angular subdivisions of vanishing mesh.
+Cell boundaries are null for both marginals by the preceding bound.
+Build increasing regular chains from \(V\) to \(A,B\).
 For the first, approximate a constant above all thicknesses times
 each cell indicator in \(L^1\) by regular profiles
 \cite[lines 45520--45524]{RH}. Take cumulative maxima, meet with
@@ -6545,34 +6554,25 @@ It gives no lower bound of this size for the original \(\mathcal R_E\).
 
 \begin{thebibliography}{HIJT}
 
-\bibitem[BeuI]{BeuI}
-A. Beurling, On interpolation, Blaschke products, and Balayage of measures,
-in \emph{The Collected Works of Arne Beurling}, Vol.~1,
-\emph{Complex Analysis}, L. Carleson, P. Malliavin, J. Neuberger
-and J. Wermer (eds.), Birkh\"auser, Boston, 1989, pp.~339--356.
-
-\bibitem[KS]{KS}
-N.~M. Katz and P. Sarnak,
-\emph{Random Matrices, Frobenius Eigenvalues, and Monodromy},
-Amer. Math. Soc. Colloq. Publ. \textbf{45},
-Amer. Math. Soc., Providence, RI, 1999.
-
-\bibitem[Mon]{Mon}
-H.~L. Montgomery, The pair correlation of zeros of the zeta function,
-in \emph{Analytic Number Theory} (Proc. Sympos. Pure Math.,
-Vol.~XXIV, St. Louis Univ., St. Louis, Mo., 1972),
-Amer. Math. Soc., Providence, RI, 1973, pp.~181--193.
-
-\bibitem[RS]{RS}
-Z. Rudnick and P. Sarnak,
-\href{https://doi.org/10.1215/S0012-7094-96-08115-6}{Zeros of principal \(L\)-functions and random matrix theory},
-\emph{Duke Math. J.} \textbf{81} (1996), no.~2, 269--322.
+\bibitem[ATG]{ATG}
+OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}},
+OpenAI Math Release, preprint version of December 11, 2026.
 
 \bibitem[Beu]{Beu}
 A. Beurling, Balayage of Fourier--Stieltjes transforms,
 in \emph{The Collected Works of Arne Beurling}, Vol.~2,
 \emph{Harmonic Analysis}, L. Carleson, P. Malliavin, J. Neuberger
 and J. Wermer (eds.), Birkh\"auser, Boston, MA, 1989, 341--350.
+
+\bibitem[BeuI]{BeuI}
+A. Beurling, On interpolation, Blaschke products, and Balayage of measures,
+in \emph{The Collected Works of Arne Beurling}, Vol.~1,
+\emph{Complex Analysis}, L. Carleson, P. Malliavin, J. Neuberger
+and J. Wermer (eds.), Birkh\"auser, Boston, 1989, pp.~339--356.
+
+\bibitem[BSD]{BSD}
+OpenAI, \href{https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf}{\emph{On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over \(\Q\)}},
+OpenAI Math Release, preprint, December 19, 2026.
 
 \bibitem[CCM]{CCM}
 E. Carneiro, V. Chandee and M.~B. Milinovich,
@@ -6602,28 +6602,38 @@ H. Iwaniec and E. Kowalski,
 Amer. Math. Soc. Colloq. Publ. \textbf{53},
 American Mathematical Society, Providence, RI, 2004.
 
+\bibitem[KS]{KS}
+N.~M. Katz and P. Sarnak,
+\emph{Random Matrices, Frobenius Eigenvalues, and Monodromy},
+Amer. Math. Soc. Colloq. Publ. \textbf{45},
+Amer. Math. Soc., Providence, RI, 1999.
+
+\bibitem[Mon]{Mon}
+H.~L. Montgomery, The pair correlation of zeros of the zeta function,
+in \emph{Analytic Number Theory} (Proc. Sympos. Pure Math.,
+Vol.~XXIV, St. Louis Univ., St. Louis, Mo., 1972),
+Amer. Math. Soc., Providence, RI, 1973, pp.~181--193.
+
 \bibitem[NT]{NT}
 J. Newton and J.~A. Thorne,
 \href{https://doi.org/10.1007/s10240-021-00126-4}{Symmetric power functoriality for holomorphic modular forms, II},
 \emph{Publ. Math. Inst. Hautes \'{E}tudes Sci.} \textbf{134} (2021), 117--152.
 
-\bibitem[ATG]{ATG}
-OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}},
-OpenAI Math Release, preprint version of December 11, 2026.
-
-\bibitem[BSD]{BSD}
-OpenAI, \href{https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf}{\emph{On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over \(\Q\)}},
-OpenAI Math Release, preprint, December 19, 2026.
+\bibitem[PW]{PW}
+F. Peter and H. Weyl,
+\href{https://doi.org/10.1007/BF01447892}{Die Vollst\"andigkeit der primitiven Darstellungen einer geschlossenen kontinuierlichen Gruppe}
+[The completeness of the primitive representations of a compact continuous group],
+\emph{Math. Ann.} \textbf{97} (1927), 737--755.
 
 \bibitem[RH]{RH}
 OpenAI, \href{https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex}{\emph{The Riemann hypothesis for elliptic curves over \(\Q\) and their symmetric powers}},
 OpenAI Math Release, preprint, December 19, 2026.
 Line references use the 47,907-line source file \texttt{build/main.tex}.
 
-\bibitem[PW]{PW}
-F. Peter and H. Weyl,
-\href{https://doi.org/10.1007/BF01447892}{The completeness of the primitive representations of a compact continuous group} (title translated from German),
-\emph{Math. Ann.} \textbf{97} (1927), 737--755.
+\bibitem[RS]{RS}
+Z. Rudnick and P. Sarnak,
+\href{https://doi.org/10.1215/S0012-7094-96-08115-6}{Zeros of principal \(L\)-functions and random matrix theory},
+\emph{Duke Math. J.} \textbf{81} (1996), no.~2, 269--322.
 
 \end{thebibliography}
 \end{document}
