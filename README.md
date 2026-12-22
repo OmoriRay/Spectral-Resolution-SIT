@@ -1,6 +1,7 @@
 # Spectral Resolution and a Variational Principle for Synthetic Arithmetic Intersection Energy
 
 [![Preprint source](https://img.shields.io/badge/source-v6.0.1-blue)](paper/main.tex)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25526028.svg)](https://doi.org/10.5281/zenodo.25526028)
 [![Lean 4](https://img.shields.io/badge/Lean%204-56%20abstract-blueviolet)](lean/)
 [![Mathlib4](https://img.shields.io/badge/Mathlib4-27%20analysis-brightgreen)](lean-analysis/)
 
