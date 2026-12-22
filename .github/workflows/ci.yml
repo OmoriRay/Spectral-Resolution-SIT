@@ -64,7 +64,7 @@ jobs:
       - name: Setup Tectonic
         uses: wtfjoke/setup-tectonic@v3
 
-      - name: Compile LaTeX paper (v5.0.0)
+      - name: Compile LaTeX paper (v6.0.0)
         working-directory: paper
         run: |
           tectonic main.tex

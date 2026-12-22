@@ -2,9 +2,9 @@
   "title": "Spectral Resolution and a Variational Principle for Synthetic Arithmetic Intersection Energy",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "5.0.0",
+  "version": "6.0.0",
   "publication_date": "2026-12-22",
-  "description": "December 22, 2026 (v5.0.0). Part I proves unconditional recovery bounds and a squared-scan criterion. Under the stated analytic and SIT hypotheses, Part II gives the exact continuous density discrepancy asymptotic, full lattice submodularity, a sharp scalar variational constant and first-order limits for three window classes at infinite excess width. A centered cosine reproduces the spectral and averaged prime expressions. Numerical models separate backgrounds with identical short-band costs. Scalar positivity and unthresholded recovery remain open. Lean 4 verifies 83 selected theorems, comprising 56 zero-dependency abstract and 27 Mathlib4 analysis results.",
+  "description": "December 22, 2026 (v6.0.0). Part I proves unconditional recovery bounds and a squared-scan criterion. Under the stated analytic and SIT hypotheses, Part II gives the exact continuous density discrepancy asymptotic, full lattice submodularity, a sharp scalar variational constant and first-order limits for three window classes at infinite excess width. Individual prime-power rotation laws have bounded densities relative to class averages with weighted summable excess suprema. We give finite-rank and spectral criteria for scalar vanishing and a uniform transition formula through zero. Numerical models agreeing on all scalar and short-band costs and finite low-frequency rectangular scans separate linear recovery outcomes. Scalar positivity and unthresholded recovery remain open. Lean 4 verifies 83 selected theorems, comprising 56 zero-dependency abstract and 27 Mathlib4 analysis results.",
   "creators": [
     { "name": "OpenAI" },
     { "name": "Gemini" },

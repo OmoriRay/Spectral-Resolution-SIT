@@ -49,7 +49,7 @@
 \author{[Human Author(s)]}
 % \address{[Institution and postal address]}
 % \email{[Corresponding author's email]}
-\date{December 22, 2026 (v5.0.0)}
+\date{December 22, 2026 (v6.0.0)}
 
 \begin{document}
 \begin{abstract}
@@ -74,10 +74,12 @@ pair condition holds. The latter forces \(A=o(L)\).
 We augment the variational spectral bound by the scalar block.
 For \(1\le B=o(A)\) the density error is asymptotic to
 \(2(B/A)\sqrt{\log(A/B)}/(d_m\sqrt\pi)\).
-A local intersection identity yields full lattice submodularity,
-a sharp scalar variational constant and first-order limits for
-three window classes at infinite excess width. One centered cosine
-reproduces both phase sums for the spectrum and prime comparison.
+Full lattice submodularity forces absolute continuity of each
+prime-power rotation law relative to its class average and
+weighted summability of the excess density suprema. We give
+two tests for scalar vanishing and uniform first-order scan
+formulas through zero at infinite excess width. They characterize
+when a centered cosine matches the two phases to first order.
 Vanishing of the energy background remains open.
 Lean~4 verifies 83 selected results (56 abstract and 27 Mathlib4).
 \end{abstract}
@@ -217,6 +219,12 @@ pair condition itself forces \(A=o(L)\).
 For the unthresholded scan Theorem~\ref{thm:scanlimit} identifies
 the possible extra density by finite-block infima. Its vanishing
 would settle the rectangular case of Proposition~\ref{prop:geometry}.
+Theorem~\ref{thm:rotation} uses the unaveraged inequality to
+bound the densities of individual rotation laws by scalar slope
+losses. Theorems~\ref{thm:twocosts} and~\ref{thm:ranktest} give
+spectral and finite-rank tests for scalar vanishing.
+Theorem~\ref{thm:transition} resolves the scale \(\tau=\alpha/L\)
+where equality at zero alone can miss a first-order difference.
 
 \subsection*{Methodology and AI Assistance Disclosure}
 The human project lead selected the two research questions on
@@ -236,8 +244,13 @@ normalizations, searched for counterexamples and re-examined revised
 arguments. This work clarified the scan quantifiers, the duration
 cutoff in the multi-band induction and the distinction between
 submodular costs and energy. These were internal audits during
-preparation of the manuscript. For v5.0.0 Codex integrated the
-reviewed drafts and checked the two centered phase identities in Lean.
+preparation of the manuscript. Codex checked the two centered
+phase identities in Lean in the preceding revision. For v6.0.0
+an isolated adversarial Codex audit examined the interval maps,
+rotation laws, variational bounds and transition arguments.
+The revision incorporates its corrections to normalizations,
+domains and measure transport. The new arguments remain outside
+the Lean audit.
 
 The \href{https://github.com/OmoriRay/Spectral-Resolution-SIT}{project repository}
 contains the proof sources, pinned toolchains, build instructions
@@ -3158,7 +3171,7 @@ For a box \(\mathfrak B=(J_i,a)\) of length \(l\) and constant
 thickness \(a\), its comass is \(M_{\mathfrak B}=a\int_{J_i}e^t\dd t\).
 Write \(\rho_{\mathrm{sys}}>0\) for the family multiplier before
 normalization. The whole slot has zero slot kernel. By (6.2) and
-(9.33) of \cite[lines 33754--33768, 33805--33815, 45249--45261]{RH},
+(9.33) of \cite[lines 33754--33768, 33805--33815, 45250--45261]{RH},
 \[
  \begin{aligned}
  wM_{\mathfrak B}+\xi(a\ind_{J_i})
@@ -3839,9 +3852,11 @@ Indeed each frequency is \(\log(n/n')\) with \(n,n'\le e^{rK}\).
 Unique factorization matches the constant terms, and
 \(\sum|c_p|\ll e^{K/2}\). The independent sum is centered with variance
 \[
- \alpha^2+\beta^2+2\alpha\beta\rho(u-v),\qquad
- \rho(z)=\sum_p w_p\cos(zx_p),\quad
+ \begin{gathered}
+ \alpha^2+\beta^2+2\alpha\beta\rho(u-v),\\
+ \rho(z)=\sum_p w_p\cos(zx_p),\qquad
  w_p=c_p^2/(2\sigma^2),\quad x_p=\log p/B .
+ \end{gathered}
 \]
 Its moments differ uniformly from the corresponding Gaussian
 moments by \(o(1)\), since each cumulant of order \(j\ge3\)
@@ -3851,9 +3866,12 @@ By Chebyshev's bound and partial summation,
 \(m_j=\sum_{j\le x_p<j+1}w_p\ll1/(j\sigma^2)\) for \(j\ge1\).
 Hence
 \[
- \EE|\rho(U-V)|^2\le
- \sum_{p,q}w_pw_q\left|\int_0^1 e^{iy(x_p-x_q)}\dd y\right|^2
- \ll\sum_{j,k}\frac{m_jm_k}{1+(j-k)^2}\ll\sup_j m_j=o(1).
+ \begin{aligned}
+ \EE|\rho(U-V)|^2
+ &\le\sum_{p,q}w_pw_q\left|\int_0^1 e^{iy(x_p-x_q)}\dd y\right|^2\\
+ &\ll\sum_{j,k}\frac{m_jm_k}{1+(j-k)^2}
+ \ll\sup_j m_j=o(1).
+ \end{aligned}
 \]
 Average the moments over the shifts and use Gaussian moment
 determinacy and Cram\'er--Wold. This proves the joint assertion.
@@ -4692,96 +4710,196 @@ support window with a common height bound. Moreover
 \]
 \end{theorem}
 \begin{proof}
-Fix the profiles. Only finitely many system primes have lags within
-their total span. For each choose an actual duration \(D_p\) large
-enough for Theorem~\ref{thm:row} on every row, using the support,
-height bound and maximum number of translates per period. This
-choice precedes refinement, evaluation and height approximation.
-Fold the support into a period of length \(L_p\), subdividing into
-allowed bands. Choose a common thickness \(h_p^{\mathrm{box}}\) so every
-packet crosses to the representative band in that period. Add to
-the height bound \(2D_p\) divided by the smallest relevant rate and
-a positive margin, by (6.4) of \cite{RH}. Auxiliary thicker slots
-for computing a row defect preserve sums and lengths by injection.
-For the actual embedding take \(w>\mu(U)\) with
-\(w\ge h_p^{\mathrm{box}} L_p\) for all selected primes. By periodic
-fullness and subdivision \cite[lines 33816--33832, 34865--34884]{RH}
-the representative slots inject into the local dual source and
-distinct rows form a direct sum. With no such primes, submodularity
-of \(\xi\) suffices directly.
+Fix a window \([a,b]\) and an upper bound \(H\) on original
+thickness. Use one width \(w>\mu(U)\) for all four profiles.
+All lengths and degrees here are divided by the system multiplier.
 
-Write \(D=D_p\). For \(d=D,2D\) let \(M_P(d)\) be the
-actual dual image on an interval of duration \(d\) at this place. Put
+\emph{Integral evaluation.}
+On a common disjoint subdivision into allowed bands (ignoring
+endpoints), choose enclosing boxes \(B_i\) thicker than \(H\).
+Use the neutral source and subdivision-compatible integral map
+of \cite[lines 33775--33793]{RH},
 \[
- C_p(P,Q)=\sum_{j\ge1}w_{p,j}\int_Z f_P(t,\gamma)
-       \EE_p f_Q(t+jL_p,\gamma h_p^j)\dd\kappa .
+ T=T(w),\qquad L=\bigoplus_i S_{B_i}(w),\qquad e:T\to L .
 \]
-Write \(C_p(P)=C_p(P,P)\). For \(P=A,B,U,V\) we claim
+For \(P=A,B,U,V\) let \(D_P\subset L_\eta\) be the sum of the
+generic slot kernels. Intersecting with each enclosing band by
+minimum gives rational cuts by regularity and the slot criterion
+\cite[lines 45230--45248, 46053--46057, 46987--46991]{RH}.
+Write tildes for maximal saturated representatives. Form
+\(B_P=L/\widetilde D_P\), the composite \(e_P:T\to L\to B_P\),
+\(K_P=\ker((e_P)_\eta)\) and \(Y_P=T/\widetilde K_P\).
+The integral kernel is saturated since its quotient embeds in
+the torsion-free \(B_P\), so it equals \(\widetilde K_P\).
+We have the saturated exact sequences
+\[
+ \begin{gathered}
+ 0\to\widetilde D_P\to L\to B_P\to0,\\
+ 0\to\widetilde K_P\to T\to Y_P\to0 .
+ \end{gathered}
+\]
+By generic exactness and the corank formulas
+\cite[lines 33170--33228, 45420--45424]{RH},
+\(|K_P|=w-\mu(P)\) and \(|Y_P|=|B_P|=\mu(P)\).
+Thus \(e_P\) factors through an equal-rank injection
+\(i_P:Y_P\to B_P\) with torsion cokernel.
+
+Use formal reversal of the exact and generic categories, requiring
+no rigidity. Put \(N_P=B_P^\vee,\ X_P=Y_P^\vee,\ \varphi=e^\vee\).
+For a reversed interval \(I=[l,u]\) reduce on \([-u,-l]\) and
+reverse, exchanging prefix and suffix and preserving length
+\cite[lines 33354--33378, 33479--33488, 33850--33869]{RH}.
+Both saturated sequences stay exact, with arrows reversed.
+In particular the vertical maps in the commutative square
+\[
+ \begin{array}{ccc}
+ N_P[I]&\xrightarrow{i_P^\vee[I]}&X_P[I]\\
+ \downarrow&&\downarrow\\
+ L^\vee[I]&\xrightarrow{\varphi[I]}&T^\vee[I]
+ \end{array}
+\]
+are monic. The top map need be neither monic nor epic.
+Write \(S_P[I]=X_P[I]\), and let \(M_P[I],Z_P[I]\) be the
+image and kernel of \(\varphi[I]\) restricted to \(N_P[I]\).
+Then
+\[
+ M_P[I]\subseteq S_P[I],\qquad
+ |S_P[I]|=|N_P[I]|=|I|\mu(P).
+\]
+Indeed the slot quotient imposes the actual conditions by
+compatibility with phase splitting, refinement and restriction
+\cite[lines 45234--45236]{RH}. In the original direction the
+specialized generic kernel may be strictly smaller than the
+actual kernel \cite[lines 45514--45518]{RH}.
+
+\emph{Two compatibilities.}
+Split \(I\) into adjacent halves \(I_-,I_+\) of length \(D\).
+Abbreviate \([I_-],[I],[I_+]\) by subscripts \(-,2,+\)
+and suppress \(P\). We have
+\[
+ \begin{array}{ccccccccc}
+ 0&\to&N_-&\to&N_2&\to&N_+&\to&0\\
+ &&\downarrow&&\downarrow&&\downarrow\\
+ 0&\to&S_-&\to&S_2&\to&S_+&\to&0\\
+ &&\downarrow&&\downarrow&&\downarrow\\
+ 0&\to&T^\vee_-&\to&T^\vee_2&\to&T^\vee_+&\to&0 .
+ \end{array}
+\]
+Each row is exact by the three-step filtration defining interval
+quotients. Translating the same bundle maps at the three endpoints
+and taking quotients gives commutativity, also for the ambient
+\(L^\vee\) row. We suppress translation in comparing lengths.
+The top surjection induces \(M_2\twoheadrightarrow M_+\),
+and the left square gives \(Z_-\hookrightarrow Z_2\).
+We assume no interval exactness for \(M\).
+
+On any one interval, in the common \(L^\vee[I]\),
+\[
+ N_A+N_B=N_U,\qquad N_A\cap N_B=N_V .
+\]
+Indeed on finite phase partitions the age prefixes are nested on
+each cell, complementary cells split and local restrictions are
+surjective \cite[lines 34759--34808, 45230--45236]{RH}.
+Common downward rounding preserves maximum and minimum. The
+length distance is bounded by duration times the symmetric
+difference measure of strict subgraphs, and sum and intersection
+contract distance in each argument. Thus both identities pass to
+the limit, using the metric completion for intermediate cells
+\cite[lines 33373--33378, 35039--35050]{RH}. Equality of total
+lengths alone would not suffice. No arbitrary generic intersection
+has been specialized.
+
+\emph{Actual images at two durations.}
+For each system prime with \(L_p\le b-a\), fold into one period,
+subdivide into allowed bands at all actual endpoints and fill
+gaps with zeros. There are at most \(n=2+\lceil(b-a)/L_p\rceil\)
+occupied bands per row. Choose
+\[
+ D=D_p>nH L_p e^b,\qquad H'>H+2D/r ,
+\]
+where \(r>0\) bounds \(L_pe^t\) below on the window and the
+representative period. Since \(q_iF(x)=L_pe^{x+n_iL_p}\)
+relative to the earliest band, \(D\) dominates the row cutoff
+\(F_+\sum_i q_i a_i\). At both durations all packets cross
+into representative slots of thickness \(H'\), using direct
+restriction on the same band. Impose \(w\ge H'L_p\) for each
+such prime. Periodic fullness and subdivision give a direct sum
+of representative rows in the dual source
+\cite[lines 33816--33832, 34865--34884]{RH}.
+Crossings with the same endpoints agree. Further thickening
+for computing defects only postcomposes with injections
+\cite[lines 35011--35023]{RH}. Subdivision identifies the
+result with the original evaluation. These finitely many width
+bounds and a strict upper bound on window mass work uniformly.
+
+Write durations in parentheses and set
+\[
+ C_p(P)=\sum_{j\ge1}w_{p,j}\int_Z f_P(t,\gamma)
+       \EE_p f_P(t+jL_p,\gamma h_p^j)\dd\kappa .
+\]
+For \(d=D,2D\) we claim
 \begin{equation}\label{eq:actualimage}
  |M_P(d)|=d\mu(P)-C_p(P).
 \end{equation}
-For step profiles fold all time endpoints jointly, filling empty
-bands by zeros. Before summation the packet lengths total \(d\mu(P)\).
-For each row apply Lemma~\ref{lem:angularcells}. With
-\(t=x+n_iL_p,\ n=n_j-n_i>0\), its defect uses
+This step requires the multi-band equality of
+Theorem~\ref{thm:row} and Lemma~\ref{lem:angularcells}.
+The area argument in \cite[lines 45591--45615, 45663--45694]{RH}
+supplies only the lower bound. For rectangular steps the packet
+lengths total \(d\mu(P)\). For each constant row vector the
+nonnegative excess over the evaluation lower bound has zero
+barycenter in the refinement limit, hence vanishes almost surely
+\cite[lines 36094--36097]{RH}. Take a common full-measure set
+for the finitely many rows, vectors and durations. Pull the cells
+back by powers of the same evaluated rotation and refine by
+intersection. Complementary projections split the row and the
+cell bounds sum to equality, forcing equality on every cell.
+For \(t=x+n_iL_p,\ j=n_{i'}-n_i>0\) the paired density is
 \[
- q_i F(x)P(t,\gamma)P(t+nL_p,\gamma h_p^n)
-   =w_{p,n} f_P(t,\gamma)f_P(t+nL_p,\gamma h_p^n).
+ q_iF(x)P(t,\gamma)P(t+jL_p,\gamma h_p^j)
+ =w_{p,j}f_P(t,\gamma)f_P(t+jL_p,\gamma h_p^j).
 \]
-Each forward lag occurs once. Summing and averaging gives
-\eqref{eq:actualimage} without centrality of the evaluation law.
+Each forward pair occurs once. Restore the Borel integral before
+taking expectation, avoiding any enumeration of random cells.
+Bounded rectangular steps approximate in \(L^1\) on the same
+window. Slot distance is at most \(d\|P-P'\|_1\), taking images
+contracts distance and the finitely many lag integrals are
+continuous by boundedness and Haar invariance. This passes
+lengths alone to the limit.
 
-Approximate in \(L^1\) under common height and support bounds.
-The rank distance for a single slot is bounded by duration times
-the measure of the symmetric difference of subgraphs
-\cite[lines 45231--45236, 45537]{RH}. Taking images and sums
-bounds the total error by the sum of these distances. Boundedness
-and Haar invariance give continuity of the finitely many lag
-integrals. This passes lengths to the limit without passing degrees.
-
-Write \(X_P=K_w(P)^\perp,\ S_P(d)=\operatorname{sp}_d X_P\).
-Specialization may give a strict inclusion
-\(\operatorname{sp}_d K_w(P)\subseteq\K_d(P)\) in the actual kernel.
-Taking annihilators reverses it, and saturated exactness identifies
-the larger annihilator with the specialized dual cut
-\cite[lines 33368--33375, 45514--45518]{RH}:
+\emph{Prefix and suffix.}
+By \eqref{eq:actualimage} the kernel of
+\(M_P(2D)\twoheadrightarrow M_P(D)_+\) has length \(D\mu(P)\).
+It is the intersection with the ambient prefix, contained in
+\(S_P(D)_-\) by the diagram. Equal lengths force equality.
+Also \(Z_P(D)_-\hookrightarrow Z_P(2D)\) has length \(C_p(P)\)
+on both sides, so is an isomorphism. Thus
 \[
- M_P(d)=\K_d(P)^\perp\subseteq S_P(d),\qquad
- |S_P(d)|-|M_P(d)|=C_p(P).
+ \begin{gathered}
+ M_P(2D)\cap T^\vee(D)_-=S_P(D)_-,\\
+ Z_P(2D)=Z_P(D)_- .
+ \end{gathered}
 \]
+The latter projects to zero on the suffix. The first intersection
+strictly contains the actual prefix image if \(C_p(P)>0\).
 
-Before evaluation take the direct sum \(N_P(d)\) of condition
-cuts in common enclosing dual slots, with common map \(\varphi_d\).
-Then
+Set \(W=M_A(2D)\cap M_B(2D)\). In the abelian interval category
+form \(\mathcal F=N_A(2D)\times_{T^\vee(2D)}N_B(2D)\).
+Pullback preserves the two epimorphisms onto images, giving
 \[
- N_A+N_B=N_U,\quad N_A\cap N_B=N_V,\quad
- |N_P(d)|=d\mu(P),\quad \varphi_d N_P(d)=M_P(d).
+ 0\to Z_A(2D)\oplus Z_B(2D)\to\mathcal F\to W\to0 .
 \]
-Indeed on a common finite phase partition ages are nested on each
-cell and complementary cells split. Joint downward rounding commutes
-with both lattice operations, which contract rank distance in each
-argument. Passing to the limit gives both identities without
-specializing an arbitrary intersection. Regularity gives rational
-cuts. Saturated exactness makes both \(N_P\) and \(S_P\) exact
-on the two halves, identified by translation.
-
-Suffix projection maps \(M_P(2D)\) onto \(M_P(D)\) by compatibility
-of evaluation. By \eqref{eq:actualimage} its kernel has length
-\(D\mu(P)\), so fills the prefix \(S_P(D)\) containing it.
-Conversely \(Z_U(d)=N_U(d)\cap\ker\varphi_d\) has length \(C_p(U)\)
-at both durations. Thus \(Z_U(2D)\) equals its prefix \(Z_U(D)\)
-and projects to zero on the suffix.
-
-Put \(W=M_A(2D)\cap M_B(2D)\). The fiber product of the two
-source cuts over evaluation surjects onto \(W\). The difference
-of its projections lands in \(Z_U(2D)\), so on the suffix they
-agree and factor through \(N_V(D)\). Thus the suffix image of
-\(W\) lies in \(M_V(D)\), and contains it by projecting
-\(M_V(2D)\subseteq W\). Since \(M_A+M_B=M_U\),
+The difference of projections in \(L^\vee(2D)\) belongs to
+\(N_U(2D)\cap\ker\varphi[I]=Z_U(2D)\). Thus their suffixes
+agree and factor through \(N_V(D)_+\). Evaluating and using
+\(\mathcal F\twoheadrightarrow W\) puts the suffix image of
+\(W\) in \(M_V(D)_+\). Conversely \(M_V(2D)\subset W\)
+surjects onto that suffix. The prefix identity gives
 \[
- |W|=2D\mu(V)+C_p(U)-C_p(A)-C_p(B).
+ 0\to S_A(D)_-\cap S_B(D)_-\to W\to M_V(D)_+\to0 .
 \]
-Subtracting \(|M_V(D)|\) leaves the prefix intersection:
+Images preserve sums, so \(M_A+M_B=M_U\). Modularity of length
+gives \(|W|=2D\mu(V)+C_p(U)-C_p(A)-C_p(B)\).
+Subtracting \(|M_V(D)|\) yields
 \begin{equation}\label{eq:intersectionexcess}
  |S_A(D)\cap S_B(D)|-D\mu(V)=\Delta C_p .
 \end{equation}
@@ -4794,16 +4912,20 @@ Indeed for \(z=(t,\gamma),\ z'=(t+jL_p,\gamma h_p^j)\) and
 \]
 Hence only reversals of order contribute to this unaveraged excess.
 
-Generically \(X_A+X_B=X_U\) by the kernel rule and
-\(X_A\cap X_B=X_V\) by inclusion and ranks. The dual degree is
+Generically \(K_U=K_A\cap K_B\) by evaluation, and
+\(K_A+K_B\subseteq K_V\) is equality by modularity of mass
+and the rank formula. Taking annihilators gives
+\(X_A+X_B=X_U,\ X_A\cap X_B=X_V\). The dual degree is
 \(-h_w(P)\) by neutrality. Apply the saturated intersection bound
 \cite[(6.34)--(6.35), lines 33747--33752, 33850--33867, 36448--36459]{RH}
 at pairwise coprime places of weight one, charging only one interval
 of duration \(D_p\) per place. Its generic correction is \(D_p\mu(V)\).
 Thus \(\sum_p\Delta C_p\le-\Delta h_w\), with zero terms elsewhere.
+The longer interval only established \eqref{eq:intersectionexcess}.
+With no relevant primes the generic degree inequality suffices.
 Cancel modular \(w\nu\), then let \(w\to\infty\) for fixed profiles.
-Only now average common right translates:
-\(\Delta\Ra=\int_G\sum_p\Delta C_p(A_g,B_g)\dd g\)
+Finally average common right translates using
+\(\Delta\Ra=\int_G\sum_p(\Delta C_p)(A_g,B_g)\dd g\)
 by \eqref{eq:average}. This proves both assertions.
 \end{proof}
 
@@ -4910,6 +5032,274 @@ For an interval partition of \((0,L)\) of lengths \(l_i\) and
 Indeed the difference increases when one piece increases: the meet
 of the old whole and the enlarged piece is the old piece, their
 join the new whole. Enlarge successively to the constant \(M\).
+
+\subsection{Rotation laws and scalar curvature}
+Index system prime powers by \(i=(p,j)\), put \(y_i=jL_p\),
+\(w_i=w_{p,j}\), and let \(\lambda_i\) be the evaluation law
+of \(h_p^j\), using one rotation per prime
+\cite[lines 45571--45580]{RH}. Its real part is fixed, so its
+conjugacy average \(\sigma_i\) is the invariant probability
+on one class of \(\SU(2)\). Write
+\[
+ C_i(f)=\int f(t,\gamma)f(t+y_i,\gamma h)
+             \dd\kappa\dd\sigma_i(h).
+\]
+
+\begin{theorem}[Rotation density and weighted summability]\label{thm:rotation}
+Under the hypotheses of Theorems~\ref{thm:merge} and
+\ref{thm:optimalJ},
+\[
+ \lambda_i\ll\sigma_i,\qquad
+ K_i=\left\|\frac{d\lambda_i}{d\sigma_i}\right\|_\infty<\infty,
+ \qquad \sum_i w_i(K_i-1)<\infty .
+\]
+Put \(b_i=w_i(K_i-1)\). On the regular cone
+\(J^\sharp(P)=J(P)+\sum_i b_i C_i(f_P)\) is submodular, and
+\[
+ -j''\ge\sum_i b_i\delta_{y_i},\qquad
+ J(P)\ge kN+\sum_i b_i(N-C_i(f_P)),\quad N=\|f_P\|_2^2 .
+\]
+The curvature inequality is distributional on \((0,\infty)\).
+\end{theorem}
+\begin{proof}
+On a bounded window \(X=X_t\times G\) containing both supports,
+let \(m_{g,i}\) couple \((t,\gamma)\) to \((t+y_i,\gamma h)\)
+with initial measure \(w_i\dd\kappa\), law
+\(\lambda_i^g=(\operatorname{Ad}_g)_*\lambda_i\) and both ends
+in \(X\). Let \(n_g\) sum these couplings and their transposes.
+Only finitely many lags enter, so both marginals are bounded by
+a constant times \(\dd\kappa\). Set \(u=f_A-f_V,\ v=f_B-f_V\).
+They are nonnegative with \(uv=0\). Common right translation
+preserves \(\xi\), so unaveraged submodularity and sorting give
+\[
+ -\Delta\xi\ge\int u(z)v(z')\dd n_g(z,z').
+\]
+
+Fix \(g_1,\ldots,g_r\) and finite Borel partitions \((E_l),(F_k)\)
+of \(X\). Build increasing regular chains from \(V\) to \(A,B\).
+For the first, approximate a constant above all thicknesses times
+each cell indicator in \(L^1\) by regular profiles
+\cite[lines 45520--45524]{RH}. Take cumulative maxima, meet with
+\(A\), join with \(V\), and set the last endpoint exactly to \(A\).
+The bounded increments in \(f\) converge in \(L^1\) to
+\(u\ind_{E_l}\), and similarly to \(v\ind_{F_k}\) on the other
+chain. At each grid square apply the inequality to
+\(A_l\vee B_{k-1}\) and \(A_{l-1}\vee B_k\).
+Disjointness of the two chains' increments gives the opposite
+corners as meet and join. Choose the best rotation separately
+on each square. The costs telescope before approximation passes
+to the limit by the marginal bounds, giving
+\[
+ -\Delta\xi\ge\sum_{l,k}\max_{s\le r}
+ \int_{E_l\times F_k}u(z)v(z')\dd n_{g_s}.
+\]
+Refine along generating partitions. Relative to
+\(\eta=\sum_s n_{g_s}\), cell averages of
+\(u(z)v(z')\,dn_{g_s}/d\eta\) converge in \(L^1(\eta)\)
+by density of partition steps. Finite maxima therefore converge,
+giving the integral against \(\bigvee_s n_{g_s}\).
+No degree limit for intermediate profiles is needed.
+
+Distinct signed lags have disjoint graphs. Define
+\(\Phi_i(t,\gamma,h)=((t,\gamma),(t+y_i,\gamma h))\) and
+\(I_i=\{t:t,t+y_i\in X_t\}\). Then
+\[
+ \bigvee_{s=1}^r m_{g_s,i}
+ =w_i(\Phi_i)_*\left[
+ (\ind_{I_i}\dd t\dd\gamma)\otimes
+ \bigvee_{s=1}^r\lambda_i^{g_s}\right].
+\]
+Indeed the common base factor preserves density maxima, and
+\(\Phi_i\) has a Borel inverse on its graph recovering
+\(h=\gamma^{-1}\gamma'\). The same holds after transposition.
+
+Exhaust a countable dense subgroup containing the identity.
+For each \(i\) take two unit scalar windows of length
+\(0<l<y_i\) displaced by \(y_i\), enlarging \(X\) as needed.
+Their inequality bounds the mass of the increasing supremum of
+the conjugates by \(-\Delta\xi/(lw_i)\). This finite measure
+is subgroup invariant, hence invariant by continuous tests.
+It equals \(K\sigma_i\) and dominates \(\lambda_i\), proving
+absolute continuity with bounded density. Every invariant
+majorant dominates every conjugate, so minimality gives \(K=K_i\),
+including singleton classes. Monotone convergence on each fixed
+window now gives \(\Delta J^\sharp\le0\).
+
+Overlapping rectangles give concavity of
+\(j^\sharp(T)=j(T)+\sum_i b_i(T-y_i)_+\), hence the stated curvature.
+For \(0<t<\log 2<R\),
+\[
+ \sum_{t<y_i\le R} b_i\le j'_+(t)-j'_+(R)\le j'_+(t)-k .
+\]
+Thus \(B=\sum_i b_i<\infty\), and \(j^\sharp(T)/T\to k+B\).
+The square sorting and translation average in
+Theorem~\ref{thm:optimalJ} apply unchanged to \(J^\sharp\).
+The added terms are nonnegative, translation invariant, quadratic
+and continuous on each bounded window, with bounded rectangle
+costs on bounded lengths. Hence \(J^\sharp\ge(k+B)N\).
+\end{proof}
+
+In particular differentiability at \(y_i\) forces \(K_i=1\).
+For noncentral powers the axis map preserves or reverses the
+sphere, so \(K_{p,j}=K_{p,1}\). Concavity from zero gives
+\[
+ e^\sharp(T):=j^\sharp(T)-(k+B)T
+ =e(T)-\sum_i b_i\min(y_i,T)\ge0 .
+\]
+Consequently \(c_{\mathrm{sc}}\le a_0+j(T)/T-
+\sum_i b_i\min(1,y_i/T)\).
+
+For \(n\ge1,\ h>0\) take precisely
+\(f_A=\ind_{(0,nh)},\ f_B=\ind_{(h,(n+1)h)}\).
+Write \(d_{ni}=(h-|nh-y_i|)_+\). Then
+\[
+ \begin{aligned}
+ D_n(h)&=2j(nh)-j((n-1)h)-j((n+1)h)\\
+ &=\lim_{w\to\infty}\left[-\Delta h_w-\sum_i w_i d_{ni}\right]
+ \ge\sum_i b_i d_{ni},\\
+ \sum_{n\ge1}D_n(h)/h&=a_0+j(h)/h-c_{\mathrm{sc}} .
+ \end{aligned}
+\]
+Indeed the two wings overlap after a lag by \(d_{ni}\) in
+\eqref{eq:intersectionexcess}. Common height \(a\) would multiply
+both losses by \(a^2\). The bound follows from concavity of \(j^\sharp\)
+and the sum telescopes to the limiting slope. For \(h<\log2\)
+the tents sum to \(h\) at each lag, so scalar vanishing means
+the remaining losses divided by \(h\) sum to \(a_0+j(h)/h-B\).
+
+\subsection{Two nonnegative costs on the full cone}
+Retain the augmented bound, the explicit formula including the
+scalar critical-line and pole assumptions of Section~\ref{sec:weil},
+and the local conductor data of \eqref{eq:localmodels}.
+Include \(a_{01}=q\) in the real angular array. Put
+\(D_{\rm res}=E(P,\infty)-\Spec_+(P)\), \(N=\|f_P\|_2^2\) and
+\[
+ \begin{gathered}
+ \mathcal L_m(u)=a_0-A_m(u)/d_m,\\
+ \mathfrak L(P)=\frac1{2\pi}\sum_{m,k}\int_\R
+ \mathcal L_m(u)|\widehat a_{mk}(u)|^2\dd u .
+ \end{gathered}
+\]
+Thus \(\mathfrak L(0)=0\). Only for \(N>0\) set
+\(\dd\Pi_{mk}=|\widehat a_{mk}(u)|^2\dd u/(2\pi N)\).
+The masses sum to one by Plancherel.
+
+\begin{theorem}[Scalar vanishing criterion]\label{thm:twocosts}
+On the entire regular cone,
+\[
+ \begin{gathered}
+ J(P)+a_0N=D_{\rm res}(P)+\mathfrak L(P),\\
+ c_{\mathrm{sc}}=\inf_{N>0}(D_{\rm res}+\mathfrak L)/N .
+ \end{gathered}
+\]
+Both terms are nonnegative. Scalar vanishing is equivalent to
+a sequence of nonzero regular profiles with \(D_{\rm res}/N\to0\)
+and
+\[
+ \sum_{m,k}\int\left[\ind_{m=0}\min(u^2,1)+\ind_{m>0}
+ +\log^+\frac{2+m+|u|}{4}\right]\dd\Pi_{mk}\to0 .
+\]
+\end{theorem}
+\begin{proof}
+With \(d=d_m\), subtraction of the digamma series gives
+\[
+ \begin{aligned}
+ \mathcal L_m(u)
+ &=\sum_{p\in\mathcal O,j\ge1}w_{p,j}
+ \left(1-\frac{b_m(p^j)}d\cos(ujL_p)\right)
+ +\frac{\log N_m}{2d}\\
+ &\quad+\frac1d\sum_{j,n}
+ \left(\frac1{1/2+2n}-
+ \frac{\lambda_{mjn}}{\lambda_{mjn}^2+u^2}\right).
+ \end{aligned}
+\]
+All summands are nonnegative. Keeping \(n=0\) yields
+\[
+ \mathcal L_0(u)\ge\frac{2u^2}{1/4+u^2},\qquad
+ \mathcal L_m(u)\ge\frac23+\frac{\log N_m}{2d}\quad(m\ge1).
+\]
+Indeed at least two thirds of the real shifts are at least \(1/2\)
+after splitting complex factors (at most one zero shift, none
+for odd \(m\)). At the origin
+\[
+ \begin{aligned}
+ \mathcal L_0(u)&=\kappa_0 u^2+O(u^4),\\
+ \kappa_0&=\sum_{n\ge0}(1/2+2n)^{-3}
+ +\tfrac12\sum_{p\in\mathcal O,j\ge1}w_{p,j}(jL_p)^2 .
+ \end{aligned}
+\]
+Uniformly \(\mathcal L_m(u)=\tfrac12\log(2+m+|u|)+O_E(1)\).
+Indeed the omitted contribution is at most \(2W\), the normalized
+conductor is bounded by \eqref{eq:localmodels}, and
+\(\Re\psi(z)=\log(1+|z|)+O(1)\) for \(\Re z\ge1/4\).
+The shifts are at most \(m/2+1\) with bounded count per unit
+interval. Replacing them by \(m\) in the average logarithm costs
+\(O(1)\) since \(\sum_{j=1}^m\log((m+1)/j)=O(m)\).
+
+For finite BV arrays Plancherel turns
+\(\mathcal B_m-\mathcal G_m\) into integration against
+\(A_m|\widehat a|^2/(2\pi)\). Thus \eqref{eq:weil} gives
+\(\mathfrak L=a_0N-S+\Spec_+\). For the extension use only
+the analytic identity of Lemma~\ref{lem:positive} below. In its
+kernel notation the same expression equals
+\[
+ \begin{aligned}
+ &\int_0^\infty k_0^{\rm ar}(y)D_{\rho_y,y}(f_P)\dd y
+ +\sum_l c_lD_{\rho_l,0}(f_P)\\
+ &\qquad+\sum_{p\in\mathcal O,j\ge1}w_{p,j}
+ D_{\rho_{pj},jL_p}(f_P).
+ \end{aligned}
+\]
+Indeed \(a_0=W-g_0(0)\) and the system correlations cancel.
+Whole angular blocks split translation differences orthogonally.
+Time smoothing contracts their norms and spectral squares, so
+Fatou and contraction recover both positive sums. Fixed-window
+correlations are continuous and the omitted weights summable.
+The augmented bound makes \(\Spec_+\) finite, hence also the
+displayed sum. This uses no identification of actual energy
+with a model cost.
+
+Now use \(J=E-S\) and Theorems~\ref{thm:augmented} and
+\ref{thm:optimalJ}. The estimates and compact continuity make
+\(\mathcal L_m\) comparable to the bracket in the criterion,
+and \(\mathfrak L/N=\sum\int\mathcal L_m\dd\Pi_{mk}\).
+This proves both directions.
+\end{proof}
+
+No nonzero profile attains zero since the sole multiplier zero
+is \((0,0)\). Along a vanishing sequence normalized translation
+differences tend uniformly to zero for bounded time shifts and
+all angular shifts, by \(|e^{iuy}-1|^2\ll_Y\min(u^2,1)\)
+for \(|y|\le Y\) and the angular gap.
+
+\begin{corollary}[High frequencies]\label{cor:hightrial}
+For scalar \(f=q=(1+\cos\omega t)\ind_{(0,L)}\),
+\[
+ \liminf_{L\to\infty} J/N\ge
+ -(2a_0+A_0(\omega))/3=\tfrac16\log|\omega|+O(1)
+\]
+for fixed \(\omega\ne0\) followed by \(|\omega|\to\infty\).
+At fixed \(L>0\), \((S-\Spec_+)/N=-\tfrac16\log|\omega|+O_L(1)\).
+\end{corollary}
+\begin{proof}
+Adding a positive margin inside the interval and decreasing it
+to zero gives regularity by the interval layers of the squared
+profile (uniformly bounded variation on each fixed mesh) and
+lower semicontinuity. We have \(N/L\to3/2\) and
+\(C_q(y)/L\to1+\cos(\omega y)/2\) for fixed lag.
+The bound \(N-C_q(y)\ll_\omega L\min(y,1)\) for \(L\ge1,y>0\)
+controls the gamma integral, so \((S-\Spec_+)/L\to
+a_0+A_0(\omega)/2\). Use \(E\ge\Spec_+\).
+At fixed length the three Fourier peaks have amplitudes
+\(1,1/2,1/2\) and envelope \(O_L((1+|u|)^{-1})\) about
+their centers. Replacing the logarithmic weight by its center
+value costs \(O_L(1)\) per square by integrability of
+\(\log(2+|u|)/(1+|u|)^2\). Splitting at half the peak separation
+bounds weighted cross terms by
+\(O_L(\log^2(2+|\omega|)/|\omega|)\) by integrating the envelope
+near each peak and its square on the tails.
+Use \(N=3L/2+O(1/|\omega|)\) and the multiplier asymptotic.
+\end{proof}
 
 \begin{corollary}[Strict shortfall of designated defects]
 The designated common-slot coincidences need not exhaust degree loss.
@@ -5095,11 +5485,14 @@ After offset averaging the frozen full blocks contribute
  \frac1{LT}\int_0^{L-T}
  F_T(b(t/L),z(t/L);\tau,\tau t+\theta_\alpha)\dd t .
 \]
-For \(\tau\ne0\), integration by periods and uniform continuity
-give \(T^{-1}\int_0^1\overline F_T(b,z;\tau)\dd x\) in the limit.
-At zero retain each initial phase. Let \(T\to\infty\) by
-\eqref{eq:fixederror}, then restore \eqref{eq:scanexpansion},
-whose local bound gives dominated convergence. Homogeneity proves
+For \(\tau\ne0\), average over periods using uniform continuity.
+The limit is
+\[
+ \frac1T\int_0^1\overline F_T(b(x),z(x);\tau)\dd x .
+\]
+At zero keep the initial phases. Let \(T\to\infty\) using
+\eqref{eq:fixederror}. Restore \eqref{eq:scanexpansion} and use
+its local bound for dominated convergence. Homogeneity gives
 the common-factor assertion.
 \end{proof}
 
@@ -5180,6 +5573,193 @@ integral limit. The comparison of energies concerns infinite excess
 width only.
 \end{proof}
 
+\subsection{Directional bounds and finite periods}
+For rectangles use \(a=a_*,\ b=2da,\ M_0=b+da\). Put
+\[
+ u_i(\tau)=\chi_m(h_p^j)\cos(\tau y_i)/d,\qquad
+ G_m^{\rm rot}(\tau)=\sum_i b_i(1-u_i(\tau)).
+\]
+This nonnegative series converges uniformly by
+Theorem~\ref{thm:rotation}. The trace fixes each character.
+
+\begin{proposition}\label{prop:periodbound}
+At infinite excess width,
+\[
+ \begin{aligned}
+ c(\tau)&\ge\left[(2b^2+a^2)c_{\mathrm{sc}}
+ +a^2(G_m^{\rm rot}(\tau)-\mathcal L_m(\tau))\right]_+,\\
+ R_b(x)&\ge\left[(b^2+x^2)c_{\mathrm{sc}}
+ +x^2(G_m^{\rm rot}(0)-\mathcal L_m(0))\right]_+ .
+ \end{aligned}
+\]
+The static bound holds for \(b>d|x|\).
+For \(T=nD_\tau,\ n\ge1\), including \(D_0=1\), write
+\(A_T=a_0+j(T)/T,\ B_T=C(\tau)+j_\tau(T)/T\). Then
+\[
+ \begin{aligned}
+ 0\le B_T-c(\tau)
+ &\le 2M_0^2(A_T-c_{\mathrm{sc}})\\
+ &\quad-\sum_i b_i\min(1,y_i/T)
+       [2M_0^2-2b^2-a^2u_i(\tau)] .
+ \end{aligned}
+\]
+In particular \(B_T>2M_0^2 A_T\) certifies \(c(\tau)>0\).
+If \(c_{\mathrm{sc}}=0\), existence of such a period multiple
+is also necessary for positivity.
+\end{proposition}
+\begin{proof}
+The two unscaled waves have total squared norm \(T(2b^2+a^2)\).
+Class averaging and the cosine difference identity give total
+correlation \((T-y_i)_+[2b^2+a^2u_i(\tau)]\).
+Divide the lower bound for \(J\) by length, take limits and
+add \(C(\tau)=2b^2a_0+a^2 A_m(\tau)/d\).
+For the static wave use \(b^2+x^2u_i(0)\) in place of the
+paired coefficient. Nonnegativity gives the positive parts.
+
+Split \(qT\) into \(q\) blocks. Each starts at the same phases.
+Apply \eqref{eq:blockerror} twice, divide by \(qT\) and let
+\(q\to\infty\). This gives the two-sided bound without the
+subtraction since \(e(T)/T=A_T-c_{\mathrm{sc}}\).
+Apply the same argument to \(J^\sharp\), whose block error uses
+\(e^\sharp\). Its added correlation per length changes from
+\(\sum_i b_i(1-y_i/T)_+[2b^2+a^2u_i(\tau)]\) to the same
+sum without the cutoff. Rearrangement gives the stated
+nonnegative subtraction. Finally \(B_T\to c(\tau)\) and
+\(A_T\to c_{\mathrm{sc}}\).
+\end{proof}
+
+Thus \(G_m^{\rm rot}(0)>\mathcal L_m(0)\) would force positive
+background at and near zero. By Corollary~\ref{cor:bridge},
+linear recovery is equivalent to scalar vanishing together with
+\(B_T\le2M_0^2 A_T\) for every nonzero rational frequency and
+every period multiple, by continuity off zero.
+
+\subsection{Uniform passage through zero}
+Use \(X^D=X_L(\tau;\infty)\), \(X^*=X_L^*(\tau;\infty)\)
+(already doubled), \(M=M_L(\tau)\), and put
+\[
+ \begin{aligned}
+ F(\theta)&=R_b(a\cos\theta),\\
+ H(\theta)&=F(\theta)+F(\pi/2-\theta),\\
+ B_D(\alpha)&=\int_0^1 H(\alpha x)\dd x,\\
+ B_*(\alpha)&=2\int_0^1 F(\pi/4+\alpha(x-1/2))\dd x .
+ \end{aligned}
+\]
+Let \(\langle F\rangle\) denote the period mean and extend
+\(c^\circ=c|_{\R\setminus\{0\}}\) continuously by
+\(c^\circ(0)=2\langle F\rangle\).
+
+\begin{theorem}[Uniform transition]\label{thm:transition}
+For either \(\diamond=D,*\), uniformly on each compact frequency
+band \(K\),
+\[
+ L(X^\diamond-M)=c^\circ(\tau)+B_\diamond(L\tau)
+                  -2\langle F\rangle+o_K(1).
+\]
+At \(\tau=\alpha/L\) this equals \(B_\diamond(\alpha)+o(1)\)
+uniformly for \(|\alpha|\le L\delta_L\) whenever
+\(\delta_L\downarrow0\). In particular
+\(B_D(0)=R_b(a)+R_b(0)\), \(B_*(0)=2R_b(a/\sqrt2)\).
+On compact intervals containing zero in their interior,
+convergence to the pointwise limit is uniform exactly when
+the corresponding transition function is constant.
+\end{theorem}
+\begin{proof}
+For any initial phase and \(1\le T\le L\) we claim
+\begin{equation}\label{eq:freeze}
+ \begin{aligned}
+ L^{-1}F_L(b,a;\tau,\theta)
+ &=\int_0^1 h(b,a\cos(\theta+L\tau x))\dd x\\
+ &\quad+O_K(e(T)/T+T/L+T|\tau|).
+ \end{aligned}
+\end{equation}
+Cut into whole blocks and a remainder. Equation~\eqref{eq:blockerror}
+and monotonicity of \(e\) cost \(O(e(T)/T)\) after division.
+The remainder costs \(O_K(T+1)\) before division by the fixed
+mesh bound and the linear lower bound. On each whole block
+freeze the phase at its starting value. The square changes by
+\(O_K(T|\tau|)\) in the fixed-degree coefficient \(C^1\) norm.
+Static squares have a uniform positive margin, hence balls
+of fixed radius with uniform bounds on values and derivatives.
+The mesh argument of Lemma~\ref{lem:fixedblock} on these balls
+gives \(|\Phi|\ll T+1\). Convexity along lines gives Lipschitz
+constant \(O(T+1)\) on half balls. Freezing therefore costs
+\(O_K(T^2|\tau|)\), also outside the ball by the separate
+\(O_K(T)\) bounds when \(T|\tau|\) is bounded below.
+The same estimate after division and passage to the static
+limit makes \(h(b,a\cos\theta)\) Lipschitz in phase.
+Use \eqref{eq:fixederror} at zero with error \(O(e(T))\)
+per block and replace the left sums by integrals. This proves
+\eqref{eq:freeze}.
+
+Take phases \(0,-\pi/2\) or twice the phase \(\pi/4-L\tau/2\).
+The comparison term is \(C(\tau)+O_K(L^{-1})\) by
+\eqref{eq:geometricexpansion} and Theorem~\ref{thm:centered},
+with \(C(\tau)=C(0)+O(\tau^2)\) near zero.
+The paired squares sum to one and twice the centered cosine
+square integrates to one on the unit interval. Thus for any
+\(\tau\to0\), first letting \(L\to\infty\) with \(T\) fixed
+and then \(T\to\infty\) yields the claimed transition.
+The signed sine phase is retained even for negative frequencies.
+
+Away from zero use \eqref{eq:fixederror} at length \(L\).
+Changing phase translates by at most one uniformly bounded
+period. Trimming and adding the end pieces costs \(O_K(1)\)
+by the mesh bound and \eqref{eq:blockerror} (the longer
+block's error cancels by monotonicity). Thus convergence there
+is uniform. A mean-zero periodic function has a bounded primitive,
+so \(B_\diamond(\alpha)=2\langle F\rangle+O(1/|\alpha|)\)
+for \(|\alpha|\ge1\). Any sequence violating uniformity has
+a subsequence tending to zero or to a nonzero frequency, both
+excluded above. Testing fixed \(\alpha\ne0\) and using continuity
+gives necessity of constancy. The formula gives sufficiency.
+\end{proof}
+
+For the other two dual windows of \eqref{eq:windowwaves} put
+\(b(x)=B_{\mathrm{sc}}p(x),\ z(x)=a_*v(x)\), \(R_0(0)=0\).
+The same formula holds with transition
+\[
+ \int_0^1\left[R_{b(x)}(z(x)\cos(\alpha x))
+             +R_{b(x)}(z(x)\sin(\alpha x))\right]\dd x
+\]
+and with the off-zero limit of Theorem~\ref{thm:threewindows}
+extended by the large-\(|\alpha|\) mean of this expression,
+which also replaces \(2\langle F\rangle\).
+Indeed at fixed \(T\) the freezing change is
+\(O_T(L^{-1}+|\tau|)\) on interior families. Where the common
+factor starts below \(\delta\), the interval layers in that
+theorem cost \(O_T(\delta^2+L^{-1})\) per block. Send \(\delta\)
+to zero before increasing \(T\), using \eqref{eq:scanexpansion}
+for comparison. Away from zero the offset average there is
+uniform by bounded periods and uniform continuity at fixed \(T\).
+Uniform step approximation in \(x\) followed by period averaging
+gives the asserted mean.
+
+\begin{corollary}[First-order phase equivalence]\label{cor:phaseiff}
+On compact \(K\), \(X^*-X^D=o_K(L^{-1})\) exactly when
+\(\sup_{\tau\in K}|B_*(L\tau)-B_D(L\tau)|\to0\).
+On an interval with zero interior to it, or for equivalence
+at every fixed \(\alpha/L\), the exact conditions are
+\[
+ \begin{aligned}
+ R_b(x)&=R_b(-x) &&(|x|\le a),\\
+ R_b(x)+R_b(\sqrt{a^2-x^2})&=R_b(0)+R_b(a) &&(0\le x\le a).
+ \end{aligned}
+\]
+At zero alone only \(2R_b(a/\sqrt2)=R_b(a)+R_b(0)\) is required.
+\end{corollary}
+\begin{proof}
+Subtract the transition formulas. Testing each fixed \(\alpha\)
+forces \(B_D=B_*\). Multiply by \(\alpha\) and differentiate
+the oriented integrals to get
+\(H(\alpha)=H(\pi/4+\alpha/2)\). Iteration tends to \(\pi/2\),
+so \(H\) is constant. Comparing \(\theta,-\theta\) gives evenness
+of \(R_b\), and the first quadrant gives the second condition.
+Conversely these conditions make \(H\) constant, so integration
+gives identical constant transitions. Evaluate at zero for the
+last assertion.
+\end{proof}
+
 \subsection{Finite excess width}
 \begin{proposition}[Slope-tail deficit]\label{prop:slopes}
 Let \(P\) be regular and
@@ -5233,6 +5813,104 @@ scaled remainder is \(c-L\sum_\alpha T_s(P_L^\alpha)+o_{L^1_{\mathrm{loc}}}(1)\)
 Thus fixed-width linear recovery asks precisely for convergence
 of the scaled tail sum to \(c\) locally in \(L^1\). Integrability
 for individual kernels gives no such uniform estimate.
+
+\begin{theorem}[Finite rectangle ranks]\label{thm:ranktest}
+Center the scalar rectangle as
+\(P_T=e^{-t/2}\ind_{(-T/2,T/2)}=\check P_T\), with
+\(m_T=\mu(P_T)=\nu(P_T)=4\sinh(T/4)\).
+At widths \(m_T+n\) in both factors, \(n\) a positive integer,
+let \(\mathcal A\) be a finite list of tensor products of box
+evaluations with bands \(I,J\) and thicknesses \(a,b>0\) satisfying
+for every \(x\in\overline I,\ y\in\overline J,\ z=y-x\),
+\[
+ |z|<T/2,\qquad ae^{-z/2}+be^{z/2}<1 .
+\]
+Divide raw ranks by the product of the two restriction multipliers
+\cite[lines 45882--45886]{RH}. For a common multiplier \(\rho\)
+this means
+\[
+ r(T,n,\mathcal A)=\rho^{-2}\operatorname{rank}_{\rm raw}
+ \left(\bigcap_{A\in\mathcal A}\ker A_\eta\right).
+\]
+Then
+\[
+ c_{\mathrm{sc}}=\lim_{\substack{T\to\infty\\T\in\mathbb N}}
+ \frac1T\sup_{n,\mathcal A}(n^2-r(T,n,\mathcal A)).
+\]
+Positivity is equivalent to some \(\epsilon>0\) admitting
+\(r<n^2-\epsilon T\) for one integer and one finite list at
+each of infinitely many integer \(T\). Vanishing means that for
+every \(\epsilon>0\) all sufficiently large integer \(T\) satisfy
+\(r\ge n^2-\epsilon T\) for every \(n,\mathcal A\).
+\end{theorem}
+\begin{proof}
+Multiplying the strict rectangle inequality of
+\cite[lines 35324--35336, 35397--35424]{RH} by \(e^{z/2}\)
+gives the displayed constraint. The one-factor inner boxes cut
+out \(K_{m_T+n}(P_T)\) by inclusion and ranks, since away from
+arbitrarily short end intervals finite inner steps exhaust the
+mass. Thus by the rectangle description and rank completeness
+the infimum of the finite joint ranks is
+\(H(K_{m_T+n}(P_T),m_T+n)\). Rational data suffice by strict
+margin and shrinking and thinning each box with arbitrarily
+small total slot rank loss. For each fixed \(P\), the separately
+increasing \(D(s,u)\) in Proposition~\ref{prop:slopes} has
+joint supremum \(E(P,\infty)\), reached in the limit on the
+cofinal integer diagonal. Translation in \(f\) preserves energy
+by scaling, so apply Theorem~\ref{thm:scalarlimit}.
+The quantifiers follow from convergence and the strict test.
+\end{proof}
+
+For \(T=kD_\tau\) take \(P_\alpha=Q_T^\alpha\) and the profile
+rectangle lists of \cite[lines 46007--46016, 46038--46051]{RH}
+at widths \(\nu(P_\alpha)+n,\mu(P_\alpha)+n\).
+Let \(r_\alpha\) be the rank of the intersection of their
+cylinder sums with the same product normalization. Then
+\[
+ c(\tau)=\inf_{k\ge1}\left[
+ C(\tau)+\frac{\sup_{n,\mathcal A_c,\mathcal A_s}
+ (2n^2-r_c-r_s)-\sum_\alpha S(P_\alpha)}{T}\right].
+\]
+Indeed for each phase the supremum of \(n^2-r_\alpha\)
+over lists is \(D(n,n)\), increasing in \(n\). Thus the
+phases share a diagonal. Now use Theorem~\ref{thm:scanlimit}.
+These criteria provide no uniform rank estimates.
+
+\begin{corollary}[Slope tails]\label{cor:tailmeasure}
+Push the reversed slope measure in Proposition~\ref{prop:slopes}
+forward by \(x=-\lambda-\mu(P)\) to \(\sigma_u\).
+For fixed \(P\), \(x\dd\sigma_u\) converges weakly on
+\([0,\infty]\) to a measure \(\omega_P\) with
+\[
+ \begin{aligned}
+ \|\omega_P\|&=E(P,\infty),&
+ E(P,s)&=\int\min(1,s/x)\dd\omega_P,\\
+ \omega_P(\{\infty\})&=0,&
+ \omega_P(\{0\})&=E(P,0+).
+ \end{aligned}
+\]
+\end{corollary}
+\begin{proof}
+Capacity vanishing \cite[lines 46066--46069]{RH} gives \(x\ge0\)
+almost everywhere. The slope formula gives
+\(D(s,u)=\int\min(x,s)\dd\sigma_u\) and
+\(\int x\dd\sigma_u=E(\check P,u)\).
+Bounded masses give subsequential limits. The continuous test
+kernel has endpoint values \(1,0\), so each limit gives the
+displayed energy. Letting \(s\) increase to infinity and decrease
+to zero determines the endpoint masses. The right derivative
+\(\int_{(s,\infty)}x^{-1}\dd\omega_P\) determines the interior,
+giving uniqueness.
+\end{proof}
+
+For \(P=Q_L/L\), total mass convergence and these same kernels
+show that \(LE(P,s)\to c_{\mathrm{sc}}\) for every fixed \(s>0\)
+exactly when \(L\omega_P\Rightarrow c_{\mathrm{sc}}\delta_0\).
+The limits are all zero exactly when
+\(L\omega_P\Rightarrow c_{\mathrm{sc}}\delta_\infty\).
+Escape along varying profiles remains possible at the level
+of this criterion.
+
 
 \section{What single-box data determine}\label{sec:models}
 
@@ -5566,6 +6244,131 @@ The functional \(2I(\sqrt2)-I(2)-I(0)\) kills the right side,
 so \(r=2/5\) gives \(c_*(0)>c(0)\).
 \end{proof}
 
+\begin{proposition}[Pointwise agreement can miss the transition]
+Within this numerical interface equality at zero need not give
+uniform first-order equivalence.
+\end{proposition}
+\begin{proof}
+Keep \(m=1,b=8,a=2\). Take \(r_1=5/2,r_2=8/3\) and add
+\(H_{r_1}+\lambda r_2^2 H_{1/r_2}\) to \(E_*\), where
+\(\lambda=I_{r_1}(2)/I_{r_2}(2)\). The preceding verification
+applies termwise, with the summed short-band coefficient.
+By the support endpoints, \(I_{r_i}\) vanishes for
+\(|x|\le t_i=4(r_i-1)/(r_i+1)\) and is positive beyond, with
+\(\sqrt2<t_1<t_2<2\). By exchangeability \(R_b\) differs from
+\(G=I_{r_1}-\lambda I_{r_2}\) by a constant plus a multiple of
+\(x^2\). Now \(G(0)=G(\sqrt2)=G(2)=0\), giving equality at zero.
+For \(t_1<x<t_2\), \(G(x)>0\) while \(G(\sqrt{4-x^2})=0\).
+Corollary~\ref{cor:phaseiff} therefore fails its constant-sum
+test, separating the scans at some fixed \(\alpha/L\).
+\end{proof}
+
+\begin{theorem}[Identical low-frequency data]\label{thm:lowmodels}
+Two numerical models agree on all scalar costs, all costs of
+span at most \(0.54\), and all admissible single-box partition
+budgets. Both have \(c_{\mathrm{sc}}=0\). For every \(m\ge1\)
+they agree on every finite-length rectangular wave at any initial
+phase for \(|\tau|\le3/2\), including both scan protocols.
+For \(L\le1\) they agree at every frequency. Yet unthresholded
+linear recovery holds in one and fails in the other for every
+such degree, at infinite and all positive excess widths.
+\end{theorem}
+\begin{proof}
+Take \(r=5/2\), let \(\rho_0\) be uniform on the pure imaginary
+unit quaternions and \(\rho_1=\delta_1\). Put
+\[
+ H_\rho(f)=\tfrac12\sum_{\epsilon=\pm1}
+ \int (f(t,\gamma)-r f(t+\epsilon,\gamma h))_+^2
+ \dd t\dd\gamma\dd\rho(h).
+\]
+At every width set \(E_i=E_*+H_{\rho_i}(f_P)\),
+\(\xi_i=E_i-\mu\nu,\ h_w^{(i)}=w\nu+\xi_i\) for \(w>\mu\).
+Keep the same class laws and powers at system primes.
+As for \(H_r\), positive parts give continuity, convexity,
+quadratic homogeneity, the square-root triangle inequality and
+\(0\le H_\rho\le N\). Convexity on \(P/k,Q/t\) with weights
+\(k/(k+t),t/(k+t)\) gives the weighted width bound.
+Width constancy gives concavity and monotonicity. Centrality,
+inversion symmetry and the paired directions give both angular
+invariances and reversal, and translation has the original
+scaling. The regular cone is unchanged. Since \(2(x-ry)_+\)
+is nonincreasing in \(y\), integration gives lattice submodularity
+of the kernel. Thus \(\xi_i,h_w^{(i)},J_i\) retain submodularity
+on their domains and the same successive merges give the
+unaveraged and deleted-star increment bounds. For scalars the
+law drops out. On span at most one the addition equals \(N\),
+so the short-band square estimates, logarithmic law, static
+and box bounds and their partition budgets coincide.
+Long scalar rectangles pay only an end cost beyond the spectrum.
+
+Inside the window divide by \(da/L\) to get
+\(2+U(\gamma)\cos\theta\), where \(a=a_*,U=\chi_m/d\).
+For \(\rho_0\), \(x=\Re\gamma,\ y=\Re(\gamma h)\) are orthogonal
+coordinates, so \(x^2+y^2\le1\). For \(m=1\),
+\(|U(\gamma)|+r|U(\gamma h)|\le\sqrt{1+r^2}<3\).
+Otherwise one coordinate has modulus at most \(1/\sqrt2\).
+The corresponding normalized character has modulus at most
+\(\sqrt2/d\) by \(\chi_m(\cos\phi)=\sin(d\phi)/\sin\phi\).
+Thus the sum is at most \(r+\sqrt2/3<3=2(r-1)\).
+The overlap addition vanishes at every frequency.
+For \(\rho_1\) the two values differ by at most
+\(2|\sin(\tau/2)|\le|\tau|\), and the smaller is at least one.
+Their ratio is at most \(r\) throughout the stated band.
+Outside the overlap both pay the same endpoint squares,
+\(O_m(L^{-2})\) as \(L\to\infty\).
+
+The scalar spectral term is also \(O_m(L^{-2})\), so model zero
+has zero background. For model one periodic averaging at each
+nonzero frequency gives the same mean in both directions and
+phases. At zero both sides below vanish. Put
+\(v_\tau(\theta)=\cos\theta-r\cos(\theta+\tau)\). Then
+\[
+ c_1(\tau)=2(da)^2\int_G\int_0^{2\pi}
+ [2(1-r)+U(\gamma)v_\tau(\theta)]_+^2
+ \frac{\dd\theta}{2\pi}\dd\gamma .
+\]
+This is continuous. Since \(U(1)=1\) and every neighborhood has
+positive measure, positivity is equivalent to
+\(\sqrt{1+r^2-2r\cos\tau}>3\), or \(\cos\tau<-7/20\).
+A nonzero nonnegative continuous test supported near \(\pi\)
+separates the area limits in Theorem~\ref{thm:scanlimit}.
+\end{proof}
+
+\begin{proposition}[Small residual alone is insufficient]
+In the numerical interface \(D_{\rm res}/N\to0\) is possible
+with \(c_{\mathrm{sc}}>0\).
+\end{proposition}
+\begin{proof}
+For \(0<l<0.54\), \(k=l^{-1}\ind_{[0,l]}\) and angular mean
+\(q\), set \(E_{\rm av}=E_*+\epsilon\|k*q\|_2^2\).
+To preserve submodularity write \(r_y=e^{-y/2}\). The circle
+Poisson density is at least \((1-r_y)/(1+r_y)\).
+The folded uniform circle has density \(1/\pi\) on \([0,\pi]\)
+against Haar angle density \(2\sin^2\theta/\pi\) on the
+unit three-sphere. The circle mixture weight is at least half.
+Thus for \(0<y\le l\),
+\[
+ k_0^{\rm ar}(y)\rho_y\ge
+ \frac{e^{-y/2}}{1-e^{-2y}}\frac{1-r_y}{4(1+r_y)}
+ \dd\gamma\ge c_l\dd\gamma
+\]
+for some \(c_l>0\), since the coefficient tends to \(1/32\).
+The added square has forward Haar correlation density
+\(2\epsilon(l-y)_+/l^2\). Choose \(0<2\epsilon/l\le c_l\).
+Subtract this density from the gamma jump measure and restore
+the diagonal by adding \(\epsilon N\). The remaining measure
+is positive, preserving the sorting, square subadditivity and
+increment arguments. The squared norm, reversal symmetry of
+autocorrelation and the bound by \(\epsilon N\) give the other
+width, invariance and short-band estimates as above.
+
+On long scalar rectangles the convolution square per length
+tends to one, hence \(c_{\mathrm{sc}}=\epsilon\).
+For \(f=\ind_{(0,h)}\), Young's inequality gives
+\(D_{\rm res}/N\le\epsilon h/l\to0\), unchanged by normalizing
+to \(N=1\).
+\end{proof}
+
 These examples concern numerical costs alone. They supply no
 arithmetic bundles, evaluation maps or realizable slope families
 and imply no independence result for the full SIT category.
@@ -5574,11 +6377,15 @@ and imply no independence result for the full SIT category.
 It remains to decide whether \(c_{\mathrm{sc}}=0\) or
 \(c_{\mathrm{sc}}>0\), whether \(c(\tau)=0\) almost everywhere,
 and whether \(c_*(0)=c(0)\) in the restriction system.
+Theorem~\ref{thm:ranktest} leaves the needed uniform rank
+estimates open. We know no arithmetic instance of \(K_i>1\),
+and the identities in Corollary~\ref{cor:phaseiff} remain undecided.
 Corollary~\ref{cor:bridge} makes scalar vanishing necessary for
 linear recovery. Its sufficiency is open. The three window limits
-concern infinite excess width. General first-order limits at fixed
-positive excess width require control of Proposition~\ref{prop:slopes}
-along growing families. Optimality of the \(1/L\) order within the
+concern infinite excess width. General first-order limits at finite
+cowidth (fixed positive excess width) require uniform control of
+Corollary~\ref{cor:tailmeasure} along growing families.
+Optimality of the \(1/L\) order within the
 constant scalar base class of Theorem~\ref{thm:logbound} also remains
 open. The designated local defects can fall strictly short of total
 degree loss. Identifying the residual contribution remains a problem.

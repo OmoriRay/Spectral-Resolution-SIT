@@ -1,10 +1,10 @@
 # Spectral Resolution and a Variational Principle for Synthetic Arithmetic Intersection Energy
 
-[![Preprint source](https://img.shields.io/badge/source-v5.0.0-blue)](paper/main.tex)
+[![Preprint source](https://img.shields.io/badge/source-v6.0.0-blue)](paper/main.tex)
 [![Lean 4](https://img.shields.io/badge/Lean%204-56%20abstract-blueviolet)](lean/)
 [![Mathlib4](https://img.shields.io/badge/Mathlib4-27%20analysis-brightgreen)](lean-analysis/)
 
-**December 22, 2026 (v5.0.0)** studies the cost of prescribing Fourier coefficients and the
+**December 22, 2026 (v6.0.0)** studies the cost of prescribing Fourier coefficients and the
 resolution of discrete spectra from energy scans. The [public manuscript](paper/main.tex)
 and [human-author submission template](paper/tlms-submission.tex) share the
 abstract, mathematical text, disclosure and bibliography. The [existing PDF](paper/paper.pdf)
@@ -62,14 +62,22 @@ The upstream construction and critical-line claims remain external inputs.
   submodularity of $J$. Designated local defects can fall strictly short of
   total degree loss. The optimal ratio $J(P)/\|f_P\|_2^2$ has infimum
   $c_{\mathrm{sc}}-A_0(0)$.
+  Each prime-power rotation law has bounded density relative to its class
+  average. Scalar curvature controls the weighted sum of excess density
+  suprema and sharpens the scan bound. Scalar vanishing is equivalent to
+  simultaneous spectral concentration and vanishing normalized residual
+  along one sequence. A second criterion uses finite rectangle ranks.
 - At infinite excess width the scalar limit extends to smooth windows.
   All three dual-phase classes have pointwise and local $L^1$ first-order
   limits. A positive scalar coefficient forces positive background near zero.
   A centered cosine reproduces the finite-length spectral and averaged prime
   expressions after doubling. The energy difference is $O(L^{-2})$ on
-  compact frequency sets away from zero.
-- Numerical models with identical short-band costs and partition bounds
-  separate frequency backgrounds and permit either strict order at zero.
+  compact frequency sets away from zero. The uniform transition formula at
+  $\tau=\alpha/L$ characterizes first-order equivalence across zero.
+- Numerical models can agree on all scalar and short-band costs and every
+  finite rectangular scan on $|\tau|\le 3/2$ yet give opposite answers to
+  unthresholded linear recovery. Equality at zero alone can miss a transition
+  discrepancy. These examples concern numerical costs only.
   The scalar sign, almost-everywhere vanishing, equality at zero in SIT,
   general finite-width limits and optimality within Theorem C remain open.
 
@@ -107,7 +115,7 @@ methodology disclosure before submission.
   title        = {Spectral Resolution and a Variational Principle for Synthetic Arithmetic Intersection Energy},
   year         = {2026},
   month        = dec,
-  version      = {5.0.0},
+  version      = {6.0.0},
   howpublished = {\url{https://github.com/OmoriRay/Spectral-Resolution-SIT}}
 }
 ```
