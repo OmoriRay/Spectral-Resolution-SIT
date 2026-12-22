@@ -1,14 +1,18 @@
 # Spectral Resolution and a Variational Principle for Synthetic Arithmetic Intersection Energy
 
-[![Preprint source](https://img.shields.io/badge/source-v6.0.0-blue)](paper/main.tex)
+[![Preprint source](https://img.shields.io/badge/source-v6.0.1-blue)](paper/main.tex)
 [![Lean 4](https://img.shields.io/badge/Lean%204-56%20abstract-blueviolet)](lean/)
 [![Mathlib4](https://img.shields.io/badge/Mathlib4-27%20analysis-brightgreen)](lean-analysis/)
 
-**December 22, 2026 (v6.0.0)** studies the cost of prescribing Fourier coefficients and the
-resolution of discrete spectra from energy scans. The [public manuscript](paper/main.tex)
-and [human-author submission template](paper/tlms-submission.tex) share the
-abstract, mathematical text, disclosure and bibliography. The [existing PDF](paper/paper.pdf)
-predates this source revision.
+> **Reading Guide (Companion Papers):**
+> - **Standalone Analytic Paper (29 pages, zero SIT dependency):** For the self-contained pure-analysis and classical analytic number theory results (exact bounded-Lipschitz discrepancy asymptotic for symmetric power $L$-function zeros, unconditional cross-kernel squared-scan criterion, and decoupled zero resolution under an explicit observation bound), see **[OmoriRay/Zero-Resolution-L-Functions](https://github.com/OmoriRay/Zero-Resolution-L-Functions)**.
+> - **This Repository (101-page Full Monograph + 83 Lean 4 Theorems):** Houses the complete self-contained Synthetic Intersection Theory (SIT) study (multi-band local exactness, full lattice submodularity, rotation-density rigidity, zero-transition asymptotics, and numerical interface obstructions) together with all **83 machine-verified Lean 4 + Mathlib4 theorems**.
+
+**December 22, 2026 (v6.0.1)** studies the cost of prescribing Fourier coefficients and the
+resolution of discrete spectra from energy scans. The [public manuscript](paper/main.tex),
+[compiled PDF](paper/paper.pdf) (101 pages), and
+[human-author submission template](paper/tlms-submission.tex) share the
+abstract, mathematical text, disclosure and bibliography.
 
 ## Part I. Unconditional analysis
 
