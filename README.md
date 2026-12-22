@@ -1,10 +1,10 @@
 # Spectral Resolution and a Variational Principle for Synthetic Arithmetic Intersection Energy
 
-[![Preprint source](https://img.shields.io/badge/source-v4.0.0-blue)](paper/main.tex)
+[![Preprint source](https://img.shields.io/badge/source-v5.0.0-blue)](paper/main.tex)
 [![Lean 4](https://img.shields.io/badge/Lean%204-56%20abstract-blueviolet)](lean/)
-[![Mathlib4](https://img.shields.io/badge/Mathlib4-25%20analysis-brightgreen)](lean-analysis/)
+[![Mathlib4](https://img.shields.io/badge/Mathlib4-27%20analysis-brightgreen)](lean-analysis/)
 
-**v4.0.0** studies the cost of prescribing Fourier coefficients and the
+**December 22, 2026 (v5.0.0)** studies the cost of prescribing Fourier coefficients and the
 resolution of discrete spectra from energy scans. The [public manuscript](paper/main.tex)
 and [human-author submission template](paper/tlms-submission.tex) share the
 abstract, mathematical text, disclosure and bibliography. The [existing PDF](paper/paper.pdf)
@@ -51,31 +51,35 @@ The upstream construction and critical-line claims remain external inputs.
   $O_{E,m}(\log(2+|\tau|)/L)$ uniformly in width. The appendix retains the
   compact-band proof under weaker inputs.
 - Write $A=\log(2+T)$. The normalized error between the counting measure
-  and continuous mean density vanishes exactly for $B=o(A)$. Thresholded
+  and continuous mean density vanishes exactly for $B=o(A)$. For
+  $1\le B=o(A)$ it is asymptotic to $2(B/A)\sqrt{\log(A/B)}/(d_m\sqrt{\pi})$. Thresholded
   scans still recover at $B\asymp A$ when $A=o(L)$, separating the measures
   at mean spacing. Squared recovery is equivalent to $B=o(L)$ and negligible
   normalized off-diagonal pair weight. The latter already forces $A=o(L)$.
 - The Weil comparison gives signed coefficients. Short-band costs satisfy
   a two-sided logarithmic law, and admissible partition upper bounds retain
-  a barrier of order $1/L$. A common-slot equality gives subadditivity of
-  the cost plus averaged prime savings on disjoint time blocks.
-- At infinite excess width, normalized scalar rectangles and rectangular
-  phase pairs have true first-order remainder limits. Scan remainders
-  converge locally in $L^1$ and full measures converge against continuous
-  compactly supported tests. A reversed-kernel slope tail gives the exact
-  finite-width deficit.
-- Two numerical models share short-band costs and every admissible single-box
-  partition bound but have different unmodulated scalar limits. This result
-  is confined to that numerical interface. The sign of the scalar coefficient,
-  general finite-width limits, optimality within Theorem C and the final
-  recovery question of Proposition F remain open.
+  a barrier of order $1/L$. The common-slot identity gives full lattice
+  submodularity of $J$. Designated local defects can fall strictly short of
+  total degree loss. The optimal ratio $J(P)/\|f_P\|_2^2$ has infimum
+  $c_{\mathrm{sc}}-A_0(0)$.
+- At infinite excess width the scalar limit extends to smooth windows.
+  All three dual-phase classes have pointwise and local $L^1$ first-order
+  limits. A positive scalar coefficient forces positive background near zero.
+  A centered cosine reproduces the finite-length spectral and averaged prime
+  expressions after doubling. The energy difference is $O(L^{-2})$ on
+  compact frequency sets away from zero.
+- Numerical models with identical short-band costs and partition bounds
+  separate frequency backgrounds and permit either strict order at zero.
+  The scalar sign, almost-everywhere vanishing, equality at zero in SIT,
+  general finite-width limits and optimality within Theorem C remain open.
 
 ## Formalization and reproduction
 
-The two Lean 4 audit inventories cover **81 machine-verified theorems**.
+The two Lean 4 audit inventories cover **83 machine-verified theorems**.
 The [abstract library](lean/README.md) has 56 results without external
-dependencies. The [Mathlib4 library](lean-analysis/README.md) has 25 results,
-including eight in [CrossKernelAndPairs.lean](lean-analysis/SpectralSITAnalysis/CrossKernelAndPairs.lean).
+dependencies. The [Mathlib4 library](lean-analysis/README.md) has 27 results,
+including two [centered phase identities](lean-analysis/SpectralSITAnalysis/SinglePhaseCentered.lean) and
+eight in [CrossKernelAndPairs.lean](lean-analysis/SpectralSITAnalysis/CrossKernelAndPairs.lean).
 These are selected proofs. The full analytic arguments, SIT construction and
 arithmetic hypotheses are outside this verification.
 
@@ -103,7 +107,7 @@ methodology disclosure before submission.
   title        = {Spectral Resolution and a Variational Principle for Synthetic Arithmetic Intersection Energy},
   year         = {2026},
   month        = dec,
-  version      = {4.0.0},
+  version      = {5.0.0},
   howpublished = {\url{https://github.com/OmoriRay/Spectral-Resolution-SIT}}
 }
 ```

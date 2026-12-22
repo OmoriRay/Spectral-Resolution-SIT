@@ -32,3 +32,7 @@ import SpectralSITAnalysis
 #print axioms SpectralSITAnalysis.interval_cauchy_schwarz_sq
 #print axioms SpectralSITAnalysis.smooth_window_l2_gt_one
 #print axioms SpectralSITAnalysis.bounded_support_fourier_le_l2
+
+-- SinglePhaseCentered
+#print axioms SpectralSITAnalysis.centered_single_phase_sq_eq_dual_phase
+#print axioms SpectralSITAnalysis.centered_single_phase_reflected_lag

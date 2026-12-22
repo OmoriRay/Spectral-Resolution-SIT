@@ -2,8 +2,9 @@
   "title": "Spectral Resolution and a Variational Principle for Synthetic Arithmetic Intersection Energy",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "4.0.0",
-  "description": "Version 4.0.0 proves unconditional sharp worst-case recovery bounds for admissible Borel scans and an exact squared-scan criterion using a positive cross-kernel and weighted local pairs. For symmetric powers of non-CM elliptic curves, under the stated analytic and SIT hypotheses, the paper resolves the continuous density threshold and average-spacing recovery, augments the scalar spectral bound and proves common-slot equality and first-order limits for rectangular waves at infinite excess width. A slope-tail formula describes the finite-width deficit. Numerical models separate scalar remainders with identical short-band costs and single-box bounds. The sign of the scalar coefficient and unthresholded scan recovery remain open. Selected results have 81 machine-verified Lean 4 theorems, comprising 56 zero-dependency abstract and 25 Mathlib4 analysis results, including eight in CrossKernelAndPairs.lean.",
+  "version": "5.0.0",
+  "publication_date": "2026-12-22",
+  "description": "December 22, 2026 (v5.0.0). Part I proves unconditional recovery bounds and a squared-scan criterion. Under the stated analytic and SIT hypotheses, Part II gives the exact continuous density discrepancy asymptotic, full lattice submodularity, a sharp scalar variational constant and first-order limits for three window classes at infinite excess width. A centered cosine reproduces the spectral and averaged prime expressions. Numerical models separate backgrounds with identical short-band costs. Scalar positivity and unthresholded recovery remain open. Lean 4 verifies 83 selected theorems, comprising 56 zero-dependency abstract and 27 Mathlib4 analysis results.",
   "creators": [
     { "name": "OpenAI" },
     { "name": "Gemini" },

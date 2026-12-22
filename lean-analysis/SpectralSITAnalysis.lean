@@ -2,3 +2,4 @@ import SpectralSITAnalysis.DualPhaseSinc
 import SpectralSITAnalysis.CrossKernelAndPairs
 import SpectralSITAnalysis.VaryingPower
 import SpectralSITAnalysis.SmoothWindowCauchySchwarz
+import SpectralSITAnalysis.SinglePhaseCentered

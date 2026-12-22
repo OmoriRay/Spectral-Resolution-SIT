@@ -4,9 +4,9 @@ This Lean 4 library formalizes real-analysis results for spectral windows using 
 It covers phase cancellation, sinc bounds, decay with a varying exponent, and energy
 bounds for continuous windows. The Fourier estimate also handles complex amplitudes.
 
-In v4.0.0 these 25 Mathlib4 results and the 56 zero-dependency abstract results
-in `../lean` give 81 audited Lean 4 theorems. Import `SpectralSITAnalysis`
-to use all 25 analysis theorems. Their names below omit the
+As of December 22, 2026 (v5.0.0), these 27 Mathlib4 results and the 56 zero-dependency abstract results
+in `../lean` give 83 audited Lean 4 theorems. Import `SpectralSITAnalysis`
+to use all 27 analysis theorems. Their names below omit the
 `SpectralSITAnalysis.` namespace prefix.
 
 ## DualPhaseSinc
@@ -24,9 +24,16 @@ The two phases combine into a function of the lag alone. The sinc convention is
 | `sinc_sq_le_inv_sq` | For nonzero `x`, the squared sinc is at most `1 / x^2`. |
 | `continuous_sinc` | The sinc function is continuous on the real line. |
 
+## SinglePhaseCentered
+
+| Theorem | Result |
+| --- | --- |
+| `centered_single_phase_sq_eq_dual_phase` | Twice the centered square at phase pi/4 equals the dual-phase sum. |
+| `centered_single_phase_reflected_lag` | Reflected cosine products sum to the cosine of the lag. |
+
 ## CrossKernelAndPairs
 
-The eight v4.0.0 results concern the explicit cross-kernel, a threshold
+The eight results concern the explicit cross-kernel, a threshold
 inequality and finite weighted pairs. The kernel and the weight are both
 defined as one at zero. Distinct ordinates form a finite set, and each
 multiplicity is carried by its weight. Off-diagonal pairs are ordered.
@@ -84,4 +91,4 @@ lake env lean SpectralSITAnalysis/Audit.lean
 ```
 
 The audit imports the library and runs `#print axioms` for each theorem.
-Expect 25 reports, each listing only `propext`, `Classical.choice`, and `Quot.sound`.
+Expect 27 reports, each listing only `propext`, `Classical.choice`, and `Quot.sound`.

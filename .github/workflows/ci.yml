@@ -41,7 +41,7 @@ jobs:
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      - name: Fetch Mathlib4 cache & build real-analysis package (17 theorems)
+      - name: Fetch Mathlib4 cache & build real-analysis package (27 theorems)
         working-directory: lean-analysis
         run: |
           lake exe cache get
@@ -64,7 +64,7 @@ jobs:
       - name: Setup Tectonic
         uses: wtfjoke/setup-tectonic@v3
 
-      - name: Compile LaTeX paper (v3.0.0)
+      - name: Compile LaTeX paper (v5.0.0)
         working-directory: paper
         run: |
           tectonic main.tex
