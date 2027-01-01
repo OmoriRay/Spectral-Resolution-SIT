@@ -1,7 +1,7 @@
 # Spectral Resolution and a Variational Principle for Synthetic Arithmetic Intersection Energy
 
 [![Preprint source](https://img.shields.io/badge/source-main-blue)](paper/main.tex)
-[![Archived v6.0.2](https://zenodo.org/badge/DOI/10.5281/zenodo.25527699.svg)](https://doi.org/10.5281/zenodo.25527699)
+[![DOI v6.1.0](https://zenodo.org/badge/DOI/10.5281/zenodo.25860107.svg)](https://doi.org/10.5281/zenodo.25860107)
 [![Lean 4](https://img.shields.io/badge/Lean%204-56%20abstract-blueviolet)](lean/)
 [![Mathlib4](https://img.shields.io/badge/Mathlib4-27%20analysis-brightgreen)](lean-analysis/)
 
@@ -11,7 +11,7 @@
 
 **January 1, 2027 (v6.1.0).** Theorem I.6 and its conditional application
 passed independent AI review. This is a preprint. The DOI badge identifies
-the archived v6.0.2. The [reading edition](paper/paper.pdf)
+the archived v6.1.0. The [reading edition](paper/paper.pdf)
 ([source](paper/main.tex)) and [submission template](paper/tlms-submission.pdf)
 ([source](paper/tlms-submission.tex)) share the mathematical text.
 
@@ -140,6 +140,7 @@ methodology disclosure before submission.
   year         = {2027},
   month        = jan,
   version      = {6.1.0},
+  doi          = {10.5281/zenodo.25860107},
   howpublished = {\url{https://github.com/OmoriRay/Spectral-Resolution-SIT}}
 }
 ```
