@@ -2,9 +2,9 @@
   "title": "Spectral Resolution and a Variational Principle for Synthetic Arithmetic Intersection Energy",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "6.0.2",
-  "publication_date": "2026-12-22",
-  "description": "December 22, 2026 (v6.0.2). Part I proves unconditional recovery bounds and a squared-scan criterion. Under the stated analytic and SIT hypotheses, Part II gives the exact continuous density discrepancy asymptotic, full lattice submodularity, a sharp scalar variational constant and first-order limits for three window classes at infinite excess width. Individual prime-power rotation laws have bounded densities relative to class averages with weighted summable excess suprema. We give finite-rank and spectral criteria for scalar vanishing and a uniform transition formula through zero. Numerical models agreeing on all scalar and short-band costs and finite low-frequency rectangular scans separate linear recovery outcomes. Scalar positivity and unthresholded recovery remain open. Lean 4 verifies 83 selected theorems, comprising 56 zero-dependency abstract and 27 Mathlib4 analysis results.",
+  "version": "6.1.0",
+  "publication_date": "2027-01-01",
+  "description": "January 1, 2027 (v6.1.0). Theorem I.6 gives two-sided minimax bounds for finite noisy power sums with separated complex head nodes, integer multiplicities and a bounded absolute tail sum. Its arithmetic application requires additional certified data. Part I proves unconditional recovery bounds and a squared-scan criterion. Under the stated analytic and SIT hypotheses, Part II gives the exact continuous density discrepancy asymptotic, full lattice submodularity, a sharp scalar variational constant and first-order limits for three window classes at infinite excess width. Individual prime-power rotation laws have bounded densities relative to class averages with weighted summable excess suprema. We give finite-rank and spectral criteria for scalar vanishing and a uniform transition formula through zero. Numerical models agreeing on all scalar and short-band costs and finite low-frequency rectangular scans separate linear recovery outcomes. Scalar positivity and unthresholded recovery remain open. Lean 4 verifies 83 selected theorems, comprising 56 zero-dependency abstract and 27 Mathlib4 analysis results.",
   "creators": [
     { "name": "OpenAI" },
     { "name": "Gemini" },

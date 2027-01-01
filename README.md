@@ -9,8 +9,8 @@
 > - **Standalone Analytic Paper (v1.1.0, zero SIT dependency):** For the self-contained pure-analysis and classical analytic number theory results (exact bounded-Lipschitz discrepancy asymptotic for symmetric power $L$-function zeros, unconditional cross-kernel squared-scan criterion, and decoupled zero resolution under an explicit observation bound), see **[OmoriRay/Zero-Resolution-L-Functions](https://github.com/OmoriRay/Zero-Resolution-L-Functions)** ([DOI: 10.5281/zenodo.25526439](https://doi.org/10.5281/zenodo.25526439)).
 > - **This Repository (Full Monograph + 83 Lean 4 Theorems):** Houses the complete self-contained Synthetic Intersection Theory (SIT) study (multi-band local exactness, full lattice submodularity, rotation-density rigidity, zero-transition asymptotics, and numerical interface obstructions) together with all **83 machine-verified Lean 4 + Mathlib4 theorems**.
 
-**January 1, 2027 work in progress.** Independent review of Theorem I.6 and
-its conditional application is pending. The DOI and citation below refer to
+**January 1, 2027 (v6.1.0).** Theorem I.6 and its conditional application
+passed independent AI review. This is a preprint. The DOI badge identifies
 the archived v6.0.2. The [reading edition](paper/paper.pdf)
 ([source](paper/main.tex)) and [submission template](paper/tlms-submission.pdf)
 ([source](paper/tlms-submission.tex)) share the mathematical text.
@@ -131,15 +131,15 @@ a disk and an annihilating polynomial. They check finite instances only.
 The journal template requires human authorship details and review of the
 methodology disclosure before submission.
 
-## Citation for the archived edition
+## Citation for v6.1.0
 
 ```bibtex
-@misc{SpectralResolutionSIT2026,
+@misc{SpectralResolutionSIT2027,
   author       = {OpenAI and Gemini and omoriray},
   title        = {Spectral Resolution and a Variational Principle for Synthetic Arithmetic Intersection Energy},
-  year         = {2026},
-  month        = dec,
-  version      = {6.0.2},
+  year         = {2027},
+  month        = jan,
+  version      = {6.1.0},
   howpublished = {\url{https://github.com/OmoriRay/Spectral-Resolution-SIT}}
 }
 ```

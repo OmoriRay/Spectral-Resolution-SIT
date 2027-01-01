@@ -146,7 +146,7 @@ class FiniteMoments(TestCase):
         self.assertLessEqual(residual, budget**2*(budget/F(k+1))**k)
 
     def test_interpolation(self):
-        for data in [[], [0], [1, 1, -2], [-6, -3, -1, 0, 1, 1, 2, 4, 5]]:
+        for data in [[], [0], [1, 1, -2], [-5, -2, -1, 8], [-6, -3, -1, 0, 1, 1, 2, 4, 5]]:
             for k in range(1, 9):
                 self.annihilation([F(x, 100) for x in data], k)
         with self.assertRaises(AssertionError):
