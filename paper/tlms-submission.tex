@@ -1,7 +1,7 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{microtype,enumitem}
-\usepackage[hidelinks,unicode]{hyperref}
+\usepackage[hidelinks,unicode,hypertexnames=false]{hyperref}
 \hypersetup{pdftitle={Spectral Resolution and a Variational Principle for Synthetic Arithmetic Intersection Energy},
   pdfauthor={[Human Author(s)]}}
 \setlength{\emergencystretch}{1.5em}
@@ -49,9 +49,10 @@
 \author{[Human Author(s)]}
 % \address{[Institution and postal address]}
 % \email{[Corresponding author's email]}
-\date{December 22, 2026 (v6.0.2)}
+\date{January 1, 2027 (working draft)}
 
 \begin{document}
+\raggedbottom
 \begin{abstract}
 Part I studies energies on discrete spectra under explicit trial
 and observation bounds. Sampling after finite deletions gives a
@@ -62,6 +63,11 @@ gives an exact criterion for squared recovery under an edge
 hypothesis, with an explicit background term. For arbitrary finite positive weights
 the pair condition is equivalent to negligible pair mass at
 every fixed multiple of the inverse scan length.
+Separately, for complex spectra with a separated head and a
+trace bound on a smaller tail, we prove minimax bounds from
+power sums of orders \(2,\ldots,N\). The exact-data log error
+is \(-N\log N+O(N)\). We also determine the leading noise
+amplification on a logarithmic scale.
 
 Part II is conditional on the stated synthetic intersection and
 zero hypotheses for a non-CM elliptic curve over the rationals.
@@ -100,7 +106,10 @@ Part I is independent of the December 19 manuscript \cite{RH}.
 Theorems~\ref{thm:I1}--\ref{thm:squareiff} are unconditional implications
 with explicit hypotheses on the spectrum, the available profiles
 and the observations. They require no conjecture on zeros.
-Part II verifies these hypotheses in synthetic intersection theory
+Theorem~\ref{thm:moments} is a separate unconditional result about
+finite scalar traces. Its conditional application requires a new
+observation hypothesis. For the energy scans,
+Part II verifies the analytic hypotheses in synthetic intersection theory
 (SIT). We distinguish a critical-line assumption supplied separately
 as the generalized Riemann hypothesis (GRH) from an appeal to the
 critical-line claim in \cite{RH}.
@@ -129,6 +138,9 @@ is proved here.
   {Unconditional, Part I}
 \deprow{I.4--I.5, growing test classes}
   {Local weights, edge and background hypotheses as specified}
+  {Unconditional, Part I}
+\deprow{I.6, finite traces}
+  {Noisy power sums, head separation and tail budget}
   {Unconditional, Part I}
 \deprow{Symmetric power completion}
   {Modularity, functoriality and local compatibility}
@@ -291,7 +303,9 @@ an isolated adversarial Codex audit examined the interval maps,
 rotation laws, variational bounds and transition arguments.
 The revision incorporates its corrections to normalizations,
 domains and measure transport. The new arguments remain outside
-the Lean audit.
+the Lean audit. The finite-trace arguments and their executable
+examples were developed with AI assistance and are also outside
+that audit.
 
 The \href{https://github.com/OmoriRay/Spectral-Resolution-SIT}{project repository}
 contains the proof sources, pinned toolchains, build instructions
@@ -1555,6 +1569,294 @@ bound beyond, comparing each tail with an integral plus its first
 term. This proves the displayed limits for the actual mesh.
 \end{remark}
 
+\section{Finite power sums with a trace bound}\label{sec:moments}
+
+Here the observation changes. A short profile may be used repeatedly,
+and the data are scalar traces indexed by the number of repetitions.
+We ask how many powers are needed to locate the large eigenvalues.
+The small eigenvalues may be infinite in number. Their total modulus
+controls the cost of eliminating them.
+
+Fix \(0<q<a\le b<1\), \(D,\Delta>0\) and positive integers \(s,M\).
+A spectrum has a head \(Z\) of at most \(s\) distinct complex points
+in \(a\le |z|\le b\), with mutual distances at least \(\Delta\)
+and integer multiplicities \(1\le m_z\le M\). Its remaining entries
+form a finite or countable multiset \(T\), repeated according to
+multiplicity, with \(|t|\le q\) and \(\sum_T|t|\le D\).
+Either part can be empty. Observe
+\[
+ y_l=p_l+e_l,\qquad p_l=\sum_Z m_z z^l+\sum_T t^l,\qquad
+ |e_l|\le\varepsilon,\quad 2\le l\le N .
+\]
+There is no observation of \(p_1\). Let \(R_N(\varepsilon)\) be the
+infimum over estimators of the worst loss over spectra and errors.
+The loss is the smallest maximum distance over multiplicity-preserving
+bijections of the estimated and true heads, capped at one. It is one
+if no such bijection exists and zero for two empty heads.
+
+For \(C>0\) put \(E_C(x)=(C/(ax))^x\). For \(0<\varepsilon<1\) set
+\[
+ u=\log(1/\varepsilon),\qquad K_C\log(K_C/C)=u,\quad K_C>C,
+ \qquad F_C=\varepsilon a^{-K_C}/K_C .
+\]
+Set \(F_C=0\) at zero noise. Write \(C_-=eD/\sqrt2,\ C_+=2D\),
+\(K_\pm=K_{C_\pm}\) and \(L=\log(1/a)\) locally.
+
+\begin{core}[Minimax recovery from finite power sums]\label{thm:moments}
+Let \(j=N-s-1\) and let \(n\) be the least odd integer at least \(N\).
+Uniformly for sufficiently large \(N\) and sufficiently small
+\(\varepsilon\ge0\), with constants depending only on the fixed parameters,
+\begin{equation}\label{eq:moment-bracket}
+ \max\{E_{C_-}(n),F_{C_-}\}
+ \ll R_N(\varepsilon)
+ \ll \max\{E_{C_+}(j)/j,F_{C_+}\}.
+\end{equation}
+In particular \(\log R_N(0)=-N\log N+O(N)\). For positive noise and
+\(N\ge 2u/\log u\), as \(u\to\infty\),
+\[
+ \log\frac{R_N(\varepsilon)}{\varepsilon}
+ = L\frac{u}{\log u}+L\frac{u\log\log u}{(\log u)^2}
+   +O\left(\frac{u}{(\log u)^2}\right).
+\]
+\end{core}
+
+The lower bounds already hold for one simple head at radius \(a\).
+The two exponential constants in \eqref{eq:moment-bracket} differ.
+In particular the coefficient of \(N\) after removing \(-N\log N\)
+is only bracketed between \(\log(C_-/a)\) and \(\log(C_+/a)\)
+up to \(o(1)\). The estimator below is by feasibility.
+
+For context, \cite[Theorem~1]{AB} treats finitely many damped
+exponentials, and \cite[Theorem~2.3]{LA} studies minimax recovery
+of positive sources in clusters from Fourier data.
+Chebyshev moment collisions appear in \cite[Section~3.2]{AOSS}.
+For self-adjoint trace-class operators \cite[Theorem~6.4 and
+Appendices A--B]{BHC} gives super-exponential extremal eigenvalue
+estimates and studies errors in determinant coefficients. Here we
+bound the matching loss in both directions for complex spectra with
+a separated head, an unrestricted tail count and no first moment.
+
+\subsection{Comparison of two feasible spectra}
+Write \(Z,W\) for the heads and \(S\) for the union of both tails
+with repetitions. Put \(B=2D\). If \(\delta p(P)\) denotes the
+difference of the two sums of \(P\) over the spectra, then
+\[
+ |\delta p(P)|\le 2\varepsilon\|P\|_1
+\]
+for polynomials supported in degrees \(2,\ldots,N\), where the norm
+sums absolute coefficients.
+
+For each positive integer \(k\) there is a monic \(A\) of degree
+\(k\) with roots drawn from \(S\) or zero such that
+\begin{align}
+ \|A\|_1&\le e^B,\qquad |A(z)|\ge e^{-B/(a-q)}|z|^k
+    \quad (|z|\ge a),\label{eq:ann-head}\\
+ \sum_S |t|^2|A(t)|&\le B^2(B/(k+1))^k .\label{eq:ann-tail}
+\end{align}
+Indeed, annihilate all distinct nonzero points and pad with zeros
+if there are at most \(k\). Otherwise choose \(k+1\) points maximizing
+\(\prod_i|x_i|\prod_{i<l}|x_i-x_l|\). Adjoining zero makes the
+support compact by summability, and the maximum is positive.
+For \(V(x)=\prod_i(x-x_i)\), replacement of one point gives
+\[
+ |t|\prod_{l\ne i}|t-x_l|\le |x_iV'(x_i)|\qquad(t\in S).
+\]
+Interpolating the constant one at zero gives
+\(1\le\prod_l|x_l|\sum_i |x_i V'(x_i)|^{-1}\).
+Thus the smallest right side in the preceding display is at most
+\((k+1)\prod_l|x_l|\le B(B/(k+1))^k\).
+Delete that factor from \(V\) to obtain \(A\), and sum against
+\(|t|\). This proves \eqref{eq:ann-tail}. For \eqref{eq:ann-head}
+multiply the factor bounds \(1+|x_i|\le e^{|x_i|}\) and
+\(1-|x_i|/|z|\ge e^{-|x_i|/(a-q)}\).
+
+Take \(k=\min(j,\lceil K_+\rceil)\), or \(k=j\) at zero noise.
+Then \(\xi=(q/a)^k+\varepsilon a^{-k}\) satisfies \(k\xi=o(1)\)
+as \(N\to\infty,\ \varepsilon\to0\), since for positive noise
+\(\varepsilon a^{-k}\le a^{-1}\exp(-u+LK_+)\) and \(K_+=o(u)\).
+For \(z\in Z\) test with
+\[
+ P_z(x)=x^{k-s+2}\prod_{v\in Z\setminus\{z\}}(x-v)
+                    \prod_{w\in W}(x-w).
+\]
+Its degree is at most \(k+s+1\le N\), its norm is bounded and
+the combined tail costs \(O(q^{k-s+1})\). At most one opposite
+point lies within \(\Delta/3\). The surviving head term therefore
+gives \(\min(1,\operatorname{dist}(z,W))\ll\xi\), taking distance
+to the empty set as infinite. By symmetry and separation the heads
+pair uniquely at this scale, including the empty case.
+
+For a pair \(z,w\) remove \(x-w\) from \(P_z\) to obtain \(Q\).
+All remaining linear factors apart from powers of \(x\) are bounded
+away from zero at \(z\). Multiplying their ratios and using
+\(k|w-z|=o(1)\) gives \(Q(w)/Q(z)=1+O(k|w-z|)\).
+Dividing the comparison by \(Q(z)\) now gives
+\(|m_z-m'_w|\ll\xi+Mk\xi=o(1)\), hence equality by integrality.
+
+For \(h>0\) pairs \(z_i,w_i\) with common weights \(m_i\), use
+\(P_l(x)=x^{l+2}A(x)\), \(0\le l<h\). With \(d_i=w_i-z_i\),
+\[
+ P_l(w_i)-P_l(z_i)
+ =kz_i A(z_i)d_i\left[z_i^l+O(k^{-1}+k|d_i|)\right].
+\]
+Indeed \(A'/A=k/z+O(1)\) on the head by summability of the roots
+and the gap. In the product of factor ratios the terms of order
+two and higher total \(O(k^2|d_i|^2)\) by the binomial bound.
+The bracket matrix has uniformly bounded inverse by separation,
+compactness and the Vandermonde determinant. Applying it to the
+comparison system with unknowns \(m_i k z_i A(z_i)d_i\) gives
+\[
+ \max_i|d_i|\ll \frac{a^{-k}}{k}
+ \left[\varepsilon+\left(\frac{B}{k+1}\right)^k\right].
+\]
+For large \(k\), \(a^{-k}/k\) increases and \(E_B(k)/k\)
+decreases. At \(K_+\) the two contributions with \(B/k\) in place
+of \(B/(k+1)\) agree, and rounding up costs a bounded factor
+in the noise term. Choosing any feasible head proves the upper
+bound in \eqref{eq:moment-bracket}.
+
+\subsection{A pair of spectra with matching moments}
+We use the unobserved first moment to allow an exponential factor in
+a ratio of reciprocal polynomials. For \(k=2m+1\) put
+\[
+ Q_m(v)=\sum_{l=0}^m
+ \frac{(2m-l)!\,m!}{(2m)!(m-l)!\,l!}(-v)^l,\qquad
+ c_m=\frac{(m!)^2}{(2m)!(2m+1)!}.
+\]
+For the diagonal Pad\'e denominator \(Q_m\) one has
+\[
+ e^vQ_m(v)-Q_m(-v)=(-1)^mc_mv^k B_m(v),\qquad
+ B_m(v)=\frac{\int_0^1[t(1-t)]^m e^{vt}\dd t}
+                   {\int_0^1[t(1-t)]^m\dd t}.
+\]
+Indeed integrate \(v^k e^{vt}\) against \(t^m(1-t)^m\) by parts
+\(k\) times. The derivatives of orders \(m+j\) at zero are
+\((-1)^j\binom mj(m+j)!\), and at one have the additional sign
+\((-1)^{m+j}\). The normalizing integral is \((m!)^2/(2m+1)!\).
+Locally uniformly, \(Q_m(v)\to e^{-v/2}\) by coefficient domination
+by \(1/l!\), and \(B_m(v)\to e^{v/2}\) since the normalized density
+has mean \(1/2\) and variance \(1/(4(2m+3))\). The convergence
+includes derivatives by Cauchy's formula.
+
+Take \(\lambda=i\tau\), \(0<\tau\le\sqrt2D\), and real \(\beta\)
+in a fixed small closed neighborhood of \(a\) inside \((0,1)\).
+All estimates below are uniform in these choices. Set
+\[
+ F(t)=Q_{m+1}(\lambda t)-\beta t Q_m(\lambda t),\qquad
+ G(t)=\overline{F(\bar t)}.
+\]
+Use the roots of \(f(x)=x^{m+1}F(1/x)\) and
+\(g(x)=x^{m+1}G(1/x)\) as spectra. With
+\(\gamma=c_{m+1}/c_m=1/(4k(k+2))\) the identities give
+\begin{align}
+ e^{\lambda t}F(t)-G(t)&=A t^{k+1} H(t),&
+ A&=(-1)^{m+1}\beta c_m\lambda^k,\label{eq:pade-match}\\
+ H(t)&=B_m(\lambda t)+\gamma\lambda^2 t B_{m+1}(\lambda t)/\beta .
+ \nonumber
+\end{align}
+Since \(\log F=-\sum_{l\ge1}p_l t^l/l\) formally and likewise for
+\(G\), the first power sums differ by \(\lambda\), those of orders
+\(2,\ldots,k\) agree, and \(\delta p_{k+1}=-(k+1)A\).
+
+\subsection{Locating the head and bounding the sum of tail moduli}
+On compact disks \(F(t)=(1-\beta t)e^{-\lambda t/2}+o(1)\).
+On every sufficiently large fixed circle and on small circles
+about \(1/\beta\) the main term is bounded away from zero.
+Rouch\'e's theorem gives a single root \(h\) of \(f\) near \(\beta\),
+with the other \(m\) roots \(r_i\) tending uniformly to zero.
+Comparing coefficients gives
+\[
+ Q_{m+1}(v)-Q_m(v)=\frac{v^2}{4(4m^2-1)}Q_{m-1}(v).
+\]
+At \(v=\lambda/h\), \(Q_m(v)\) is bounded away from zero, so
+\(F(1/h)=0\) gives \(h=\beta+O(\tau^2/m^2)\). By continuity of
+this simple root, varying \(\beta\) across the neighborhood gives
+\(|h|=a\), even when \(a=b\). Fix such a \(\beta\).
+
+A bound on the largest tail root alone would not certify the budget.
+Put \(W=\lambda FG+F'G-FG'\). Writing \(R=e^{\lambda t}F-G\),
+we have \(W=e^{-\lambda t}(R'G-RG')\), of degree at most \(k+1\).
+Using \(G'(0)=\lambda/2-\beta\) and
+\(H'(0)=\lambda/2+\gamma\lambda^2/\beta\) gives exactly
+\[
+ W=A(k+1)t^k(1-dt),\qquad
+ d=\frac{k\beta-(k+2)\gamma\lambda^2/\beta}{k+1}.
+\]
+Hence
+\[
+ x^2(f'g-fg')-\lambda fg=-A(k+1)(x-d).
+\]
+As \(d=\beta+O(1/m)\), at a tail root the right side is nonzero
+for large \(m\). Thus \(r_i\ne0\), \(f'(r_i)g(r_i)\ne0\).
+Differentiate and divide by the identity there, using the
+factorization of \(f\), to get
+\[
+ \frac{\lambda}{r_i}
+ =2+2\sum_{l\ne i}\frac{r_i}{r_i-r_l}
+    +\frac{2r_i}{r_i-h}-\frac{r_i}{r_i-d}.
+\]
+Multiply by \(|r_i|^2\), take real parts and sum. Each unordered
+pair contributes
+\[
+ |r_i|^2+|r_l|^2+
+ \frac{(|r_i|^2-|r_l|^2)^2}{|r_i-r_l|^2}.
+\]
+The last two fractions in the root equation are uniformly \(o(1)\).
+Since \(\sum_i r_i=\beta+\lambda/2-h\), it follows that
+\[
+ (m+1-o(1))\sum_i|r_i|^2
+ \le \Re\left(\lambda\overline{\sum_i r_i}\right)
+ \le \tau^2(1/2+O(m^{-2})).
+\]
+By Cauchy--Schwarz, \((\sum_i|r_i|)^2\le\tau^2/2\le D^2\)
+for large \(m\), and \(\max_i|r_i|\le q\). Conjugation treats \(g\).
+
+\subsection{Uniform noise and the choice of degree}
+At \(t=1/h\), \(H(t)=e^{\lambda t/2}+o(1)\) stays away from zero.
+Factoring \(G(1/h)\) in \eqref{eq:pade-match} and bounding its tail
+product above by \(e^{D/a}\) gives
+\[
+ |h-\bar h|\gg |A|a^{-k}.
+\]
+On \(|t|\le1\), \(|G|\ge(1-a)e^{-D/(1-q)}\). Both \(G,H\)
+and their derivatives are uniformly bounded there. Thus
+\(U=At^{k+1}H/G\) satisfies \(\|U\|_\infty\ll |A|=o(1)\),
+\(\|U'\|_\infty\ll k|A|\). Cauchy's coefficient bound applied to
+\[
+ U'/(1+U)=-\sum_{l\ge2}\delta p_l t^{l-1}
+\]
+gives \(\sup_{l>k}|\delta p_l|\ll k|A|\), independently of \(N\).
+
+Stirling's formula yields \(c_m\sim(e/(2k))^k\).
+Taking \(k=n,\ \tau=\sqrt2D\) gives the exact-data lower bound.
+For positive noise take the largest odd \(k\le K_-\).
+Then \(K_--k<2\) and \(c_m(\sqrt2D)^k\gg\varepsilon\)
+by monotonicity of \((C_-/x)^x\) for large \(x\).
+Choose \(\tau\) so that \(c_m\tau^k=c_0\varepsilon/k\) for a
+sufficiently small fixed \(c_0>0\). Every moment difference from
+order two on is at most \(2\varepsilon\), and the head separation
+is \(\gg F_{C_-}\). In each construction the midpoint observations
+are possible for both spectra, so one loss is at least half the
+separation. This proves \eqref{eq:moment-bracket}.
+
+For \(j\ge\lceil K_+\rceil\) and positive noise it follows that
+\[
+ LK_--\log K_--O(1)\le\log(R_N(\varepsilon)/\varepsilon)
+ \le LK_+-\log K_++O(1).
+\]
+For fixed \(C\), substitution into \(K_C=u/(\log K_C-\log C)\)
+first gives \(K_C\sim u/\log u\), then
+\(K_C=u/\log u+u(\log\log u+\log C+o(1))/(\log u)^2\).
+This proves the stated expansion. The two implicit scales still
+differ by order \(u/(\log u)^2\).
+
+\begin{remark}[Finite checks]
+The script \texttt{scripts/finite\_moments.py} uses exact
+Newton sums and polynomial arithmetic at \(\beta=1/2,\ \tau=1/4\)
+for \(1\le m\le16\). At \(m=6\) it certifies disjoint root disks
+and the tail budget. These examples do not certify the asymptotics.
+\end{remark}
+
 \part{Arithmetic Instantiation in Synthetic Intersection Theory}
 
 \section{The arithmetic spectrum and main energy theorems}\label{sec:arith}
@@ -1832,6 +2134,56 @@ the analytic deductions from the scan bound have their own explicit
 hypotheses. For the underlying arithmetic tensor geometry and the
 related Birch and Swinnerton-Dyer manuscript see \cite{ATG,BSD}.
 
+\subsection{A separate conditional interface for finite traces}
+Theorem~\ref{thm:moments} uses different observations from the
+energy theorems. For example, assume the marked intersection and
+trace identities of the December 30 preprint \cite[Section~19.1]{IV}.
+With a known admissible central profile \(P\) and known even scalars,
+the corrected intersections are
+\[
+ b_l=\mu(P)^l+\nu(P)^l-I_l(P)
+ =\sum_{\lambda\ne0}r_\lambda\lambda^l,\qquad
+ r_\lambda=\sum_{\lambda_{\rho,t}=\lambda}d_\rho m_\rho(t).
+\]
+Exact recovery there uses all \(l\ge2\), even for arbitrarily short
+support of one profile. Zero eigenvalues are invisible and collisions
+give only the aggregate weight. For finite data assume a certified
+error at most \(\varepsilon\) in each corrected \(b_l\), \(2\le l\le N\),
+and certify the head, gap and tail hypotheses of
+Section~\ref{sec:moments} for the spectrum. The upper bound then
+applies. One may first divide eigenvalues by a known \(R>0\),
+dividing traces and error bounds by \(R^l\) and rescaling the spectral
+parameters accordingly. This allows a head strictly inside the unit
+disk. No such observations follow here from a scan bound.
+
+For the profile of \cite[Proposition~19.1, Lemmas~19.2--19.3,
+(19.5)--(19.8)]{IV}, in its notation,
+\(\lambda_{\rho,t}=a_\rho i^{s_\rho}L(t)\).
+Before rescaling, the total modulus on nontrivial orbits \(j>J\)
+is at most
+\[
+ 4\sum_{j>J}\sum_{\rho\in O_j}a_\rho d_\rho(B_\rho-1)
+ \le\sum_{j>J}2^{-j}=2^{-J}.
+\]
+On retained types, including the trivial type, one must also budget
+the omitted frequencies, for instance by the full type bounds
+\(4a_\rho d_\rho(B_\rho-1)\) with certified \(B_\rho\).
+A trace bound alone need not give the required radial gap.
+
+To transfer locations to labels one needs quantitative separation
+of the phase sectors and candidate amplitudes, control of division
+by \(|L(t)|\), and an inverse modulus for the phase on the target
+range. Strict increase alone gives no uniform Lipschitz rate.
+For an isolated identified label divide by \(d_\rho\) to recover
+its copy count. Arithmetic orders further require coverage of all
+contributing labels, restriction multiplicities, subtraction of both
+even degrees and the completed-divisor identity of
+\cite[proof of Theorem~1.3]{IV}. The abstract lower examples have
+no asserted arithmetic realization. In particular the asymptotic
+pole data of \cite[Theorem~4.2]{XX} and the refinable mixed moments
+through degree three with a Gram bound in \cite[Lemma~17.2]{XX}
+are separate inputs. We assume neither preprint in Part~I.
+
 \subsection{The restriction system and its scope}
 Use the full families of \cite[Theorem~9.1, lines 44071--44093,
 44107--44117]{RH}, dividing rank and degree by each family's multiplier
@@ -1960,7 +2312,7 @@ lines 47211--47228]{RH}. All subsequent shorter lengths are chosen
 within this fixed range.
 
 \subsection{Analytic normalization and the critical-line hypothesis}
-We use \cite[lines 275--313, 47263--47285, 47299--47311,
+We use the local normalization in \cite[lines 275--313, 47263--47285, 47299--47311,
 47335--47338]{RH}. Twist geometric Frobenius on \(H^1\) by
 \(p^{-1/2}\) and form the symmetric power Weil--Deligne parameter
 \((\sigma_m,N'_m)\) on \(V_m\). The local factor is
@@ -4481,7 +4833,7 @@ is only
 \[
  L^{-2}\sum_{Z_0}r_0(u)(1-\cos(Lu))/u^2=O(L^{-2}).
 \]
-The coefficient after multiplication by \(L^2\) has positive
+After multiplication by \(L^2\), this coefficient has positive
 Ces\`aro mean \(\sum r_0(u)/u^2\) by dominated convergence.
 A smooth unmodulated scalar window gives rapid spectral decay.
 
@@ -6679,6 +7031,36 @@ It gives no lower bound of this size for the original \(\mathcal R_E\).
 % full responsibility for the manuscript before submission.]
 
 \begin{thebibliography}{OGO-Z}
+
+\bibitem[AB]{AB}
+C. Aubel and H. B\"olcskei,
+\href{https://arxiv.org/abs/1604.07196}{Deterministic performance analysis
+of subspace methods for cisoid parameter estimation}, arXiv:1604.07196.
+
+\bibitem[AOSS]{AOSS}
+N. Anari, S. Oveis Gharan, A. Saberi and N. Srivastava,
+\href{https://arxiv.org/abs/1704.03892}{Approximating the largest root
+and applications to interlacing families}, arXiv:1704.03892.
+
+\bibitem[BHC]{BHC}
+R. Balka, G. Homa and A. Csord\'as,
+\href{https://arxiv.org/abs/2407.04478}{Effective eigenvalue approximation
+from moments for self-adjoint trace-class operators}, arXiv:2407.04478.
+
+\bibitem[IV]{IV}
+OpenAI, \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/IV/paper.pdf}{The arithmetic tensor curve, IV.
+Spectral determinants and the zeros of completed \(L\)-functions},
+preprint, December 30, 2026.
+
+\bibitem[LA]{LA}
+P. Liu and H. Ammari,
+\href{https://arxiv.org/abs/2212.00536}{Super-resolution of positive
+near-colliding point sources}, arXiv:2212.00536.
+
+\bibitem[XX]{XX}
+OpenAI, \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XX/paper.pdf}{The arithmetic tensor curve, XX.
+All cuspidal \(L\)-functions of bounded rank in one quartic point count},
+preprint, December 30, 2026.
 
 \bibitem[ATG]{ATG}
 OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}},

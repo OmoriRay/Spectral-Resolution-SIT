@@ -1,7 +1,7 @@
 # Spectral Resolution and a Variational Principle for Synthetic Arithmetic Intersection Energy
 
-[![Preprint source](https://img.shields.io/badge/source-v6.0.2-blue)](paper/main.tex)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25526028.svg)](https://doi.org/10.5281/zenodo.25526028)
+[![Preprint source](https://img.shields.io/badge/source-main-blue)](paper/main.tex)
+[![Archived v6.0.2](https://zenodo.org/badge/DOI/10.5281/zenodo.25527699.svg)](https://doi.org/10.5281/zenodo.25527699)
 [![Lean 4](https://img.shields.io/badge/Lean%204-56%20abstract-blueviolet)](lean/)
 [![Mathlib4](https://img.shields.io/badge/Mathlib4-27%20analysis-brightgreen)](lean-analysis/)
 
@@ -9,11 +9,11 @@
 > - **Standalone Analytic Paper (v1.1.0, zero SIT dependency):** For the self-contained pure-analysis and classical analytic number theory results (exact bounded-Lipschitz discrepancy asymptotic for symmetric power $L$-function zeros, unconditional cross-kernel squared-scan criterion, and decoupled zero resolution under an explicit observation bound), see **[OmoriRay/Zero-Resolution-L-Functions](https://github.com/OmoriRay/Zero-Resolution-L-Functions)** ([DOI: 10.5281/zenodo.25526439](https://doi.org/10.5281/zenodo.25526439)).
 > - **This Repository (Full Monograph + 83 Lean 4 Theorems):** Houses the complete self-contained Synthetic Intersection Theory (SIT) study (multi-band local exactness, full lattice submodularity, rotation-density rigidity, zero-transition asymptotics, and numerical interface obstructions) together with all **83 machine-verified Lean 4 + Mathlib4 theorems**.
 
-**December 22, 2026 (v6.0.2)** studies the cost of prescribing Fourier coefficients and the
-resolution of discrete spectra from energy scans. The [public manuscript](paper/main.tex),
-[compiled PDF](paper/paper.pdf), and
-[human-author submission template](paper/tlms-submission.tex) share the
-abstract, mathematical text, disclosure and bibliography.
+**January 1, 2027 work in progress.** Independent review of Theorem I.6 and
+its conditional application is pending. The DOI and citation below refer to
+the archived v6.0.2. The [reading edition](paper/paper.pdf)
+([source](paper/main.tex)) and [submission template](paper/tlms-submission.pdf)
+([source](paper/tlms-submission.tex)) share the mathematical text.
 
 ## Part I. Unconditional analysis
 
@@ -39,7 +39,21 @@ This part has no dependence on the arithmetic construction or on a zero conjectu
   mass within $R/L$ for every fixed $R>0$. Theorem I.5 gives both directions
   of squared recovery, with explicit edge and background hypotheses.
 
+- Theorem I.6 treats a separate observation model. Given powers 2 through
+  $N$ of a complex spectrum summed with integer multiplicities, a separated
+  head of radii $a$ to $b<1$, and a smaller tail of bounded total modulus,
+  the minimax matching error satisfies $\log R_N(0)=-N\log N+O(N)$.
+  For uniform error $\varepsilon$, put $u=\log(1/\varepsilon)$. When
+  $N\ge 2u/\log u$, $\log(R_N(\varepsilon)/\varepsilon)$ is asymptotic
+  to $\log(1/a)u/\log u$. The exponential constants in the finite bounds
+  remain separated. This theorem is outside the Lean inventory.
+
 ## Part II. Conditional arithmetic results
+
+The finite-trace application requires separately certified corrected
+intersections, error and spectral bounds. Recovering labels requires
+quantitative inversion. Arithmetic orders require restriction and divisor
+inputs. No arithmetic lower bound follows from the abstract examples.
 
 The application to a non-CM elliptic curve over the rationals and its symmetric
 powers uses the analytic and critical-line inputs listed in the paper.
@@ -106,13 +120,18 @@ Run each group from the repository root with its pinned Lean toolchain.
 To typeset the sources with a local TeX installation using Tectonic, run
 
 ```sh
-(cd paper && tectonic main.tex && tectonic tlms-submission.tex)
+python -B scripts/finite_moments.py -v
+(cd paper && tectonic main.tex && cp main.pdf paper.pdf && tectonic tlms-submission.tex)
 ```
+
+The standard-library tests check exact Newton sums, the Wronskian,
+root disks and tail interpolation. They include mutations of a coefficient,
+a disk and an annihilating polynomial. They check finite instances only.
 
 The journal template requires human authorship details and review of the
 methodology disclosure before submission.
 
-## Citation
+## Citation for the archived edition
 
 ```bibtex
 @misc{SpectralResolutionSIT2026,
@@ -120,7 +139,7 @@ methodology disclosure before submission.
   title        = {Spectral Resolution and a Variational Principle for Synthetic Arithmetic Intersection Energy},
   year         = {2026},
   month        = dec,
-  version      = {6.0.0},
+  version      = {6.0.2},
   howpublished = {\url{https://github.com/OmoriRay/Spectral-Resolution-SIT}}
 }
 ```
